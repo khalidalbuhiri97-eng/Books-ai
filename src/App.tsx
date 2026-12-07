@@ -228,7 +228,7 @@ export function App() {
           <button onClick={() => setActiveView('studio')} className="flex items-center gap-2.5 text-right"><span className="grid h-9 w-9 place-items-center rounded-xl bg-slate-950 text-white"><BookOpen className="h-5 w-5" /></span><span className="text-base font-extrabold tracking-tight text-slate-950">BOOKS<span className="text-cyan-600">·</span>AI</span></button>
           <div className="flex items-center gap-1 rounded-xl bg-slate-100 p-1 text-xs font-semibold">
             <button onClick={() => setActiveView('studio')} className={activeView === 'studio' ? 'rounded-lg bg-white px-3 py-2 text-slate-950 shadow-sm' : 'rounded-lg px-3 py-2 text-slate-500 hover:text-slate-900'}>قارئ الكتب</button>
-            <button onClick={() => setActiveView('world')} className={activeView === 'world' ? 'rounded-lg bg-white px-3 py-2 text-slate-950 shadow-sm' : 'rounded-lg px-3 py-2 text-slate-500 hover:text-slate-900'}>استوديو 3D</button>
+            <button onClick={() => setActiveView('world')} className="rounded-lg px-3 py-2 text-slate-500 hover:text-slate-900">استوديو 3D</button>
           </div>
           <div className="flex items-center gap-2"><button onClick={() => setShowConfigDrawer(true)} aria-label="إعدادات القارئ" title="إعدادات القارئ" className="rounded-xl border border-slate-200 p-2.5 text-slate-600 hover:bg-slate-50"><Sliders className="h-4 w-4" /></button><button onClick={() => fileInputRef.current?.click()} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-slate-950 px-3.5 text-xs font-semibold text-white hover:bg-slate-800 sm:px-4 sm:text-sm"><Upload className="h-4 w-4" /><span className="hidden sm:inline">رفع PDF</span></button></div>
         </nav>
