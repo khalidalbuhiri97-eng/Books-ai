@@ -31,6 +31,7 @@ import {
   Keyboard
 } from 'lucide-react';
 import { PdfFlipbook } from './react/PdfFlipbook';
+import { SceneStudio } from './SceneStudio';
 
 // High-contrast, crystal-clear syntax-highlighted code editor preview
 const CodeViewer: React.FC<{ code: string }> = ({ code }) => {
@@ -150,7 +151,7 @@ const GithubIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4" })
 
 export function App() {
   // Navigation View: 'studio' | 'docs'
-  const [activeView, setActiveView] = useState<'studio' | 'docs'>('studio');
+  const [activeView, setActiveView] = useState<'studio' | 'docs' | 'world'>('studio');
 
   // Source State: URL or File
   const [pdfSource, setPdfSource] = useState<string | File>('/demo-document.pdf');
@@ -348,6 +349,10 @@ ${propLines}
     ? pdfSource
     : `${pdfSource.name}-${pdfSource.lastModified}-${pdfSource.size}`;
 
+  if (activeView === 'world') {
+    return <SceneStudio onExit={() => setActiveView('studio')} />;
+  }
+
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans selection:bg-slate-900 selection:text-white relative">
       {/* Luminous Aura Background Diffusion (Sunbeam Yellow, Petal Pink, Crisp White) */}
@@ -413,6 +418,12 @@ ${propLines}
               }`}
             >
               Studio Viewer
+            </button>
+            <button
+              onClick={() => setActiveView('world')}
+              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${activeView === 'world' ? 'bg-white text-slate-950 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-950'}`}
+            >
+              3D World
             </button>
             <button
               onClick={() => setActiveView('docs')}
