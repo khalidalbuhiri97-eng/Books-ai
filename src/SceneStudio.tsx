@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ImagePlus, Maximize2, RotateCcw, Sparkles, Trash2, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowRight, ImagePlus, Maximize2, RotateCcw, Smartphone, Sparkles, Trash2, ZoomIn, ZoomOut } from 'lucide-react';
 import './scene-studio.css';
 
 type SceneImage = { id: string; url: string; name: string };
@@ -42,6 +42,7 @@ export function SceneStudio({ onExit }: { onExit: () => void }) {
   const [selectedId,setSelectedId]=useState<string|null>(null);
   const [depth,setDepth]=useState(.72);
   const [zoom,setZoom]=useState(1);
+  const [motionEnabled,setMotionEnabled]=useState(false);
   const [rotation,setRotation]=useState({x:-.16,y:.22});
   const [status,setStatus]=useState('أضف صورة لإنشاء سطح ثلاثي الأبعاد تلقائياً');
   const [error,setError]=useState('');
@@ -55,6 +56,8 @@ export function SceneStudio({ onExit }: { onExit: () => void }) {
   const selected=useMemo(()=>images.find(item=>item.id===selectedId)||null,[images,selectedId]);
 
   useEffect(()=>()=>urlsRef.current.forEach(url=>URL.revokeObjectURL(url)),[]);
+  useEffect(()=>{ if(!motionEnabled)return; const handle=(event:DeviceOrientationEvent)=>{ if(event.beta===null||event.gamma===null)return; setRotation({x:Math.max(-1.1,Math.min(1.1,-.16+(event.beta/90)*.55)),y:Math.max(-1.4,Math.min(1.4,(event.gamma/90)*1.1))}); }; window.addEventListener('deviceorientation',handle); return()=>window.removeEventListener('deviceorientation',handle); },[motionEnabled]);
+  const enableMotion=async()=>{ try { const SensorEvent=DeviceOrientationEvent as typeof DeviceOrientationEvent & {requestPermission?:()=>Promise<string>}; if(SensorEvent.requestPermission){const permission=await SensorEvent.requestPermission(); if(permission!=='granted'){setError('لم تسمح بإذن مستشعر الحركة');return;}} setMotionEnabled(value=>!value); setError(''); } catch { setError('تعذر تفعيل مستشعر الحركة في هذا المتصفح'); } };
   const addImages=(files:FileList|null)=>{
     if(!files)return;
     const added=Array.from(files).filter(file=>file.type.startsWith('image/')).map(file=>({id:file.name+'-'+file.size+'-'+Date.now()+'-'+Math.random(),url:URL.createObjectURL(file),name:file.name}));
@@ -142,7 +145,7 @@ export function SceneStudio({ onExit }: { onExit: () => void }) {
         <div className="world-label">قوة العمق</div>
         <label className="world-range"><span>عمق المجسم</span><input type="range" min=".15" max="1.35" step=".05" value={depth} onChange={event=>setDepth(Number(event.target.value))}/></label>
         <div className="world-label">التكبير</div>
-        <div className="world-zoom-row"><button onClick={()=>setZoom(v=>Math.max(.65,v-.1))}><ZoomOut size={17}/></button><button onClick={()=>setZoom(v=>Math.min(1.6,v+.1))}><ZoomIn size={17}/></button><button onClick={()=>{setRotation({x:-.16,y:.22});setZoom(1);}}><RotateCcw size={16}/> إعادة ضبط</button></div>
+        <div className="world-zoom-row"><button onClick={enableMotion}><Smartphone size={16}/>{motionEnabled?'إيقاف الحركة':'حركة الهاتف'}</button><button onClick={()=>setZoom(v=>Math.max(.65,v-.1))}><ZoomOut size={17}/></button><button onClick={()=>setZoom(v=>Math.min(1.6,v+.1))}><ZoomIn size={17}/></button><button onClick={()=>{setRotation({x:-.16,y:.22});setZoom(1);}}><RotateCcw size={16}/> إعادة ضبط</button></div>
         <div className="world-label">مكتبة الصور</div>
         <div className="world-image-list">{images.map(item=><div key={item.id} className={selectedId===item.id?'chosen':''}><button onClick={()=>setSelectedId(item.id)}><img src={item.url} alt=""/><span>{item.name}</span></button><button aria-label="حذف الصورة" onClick={()=>removeImage(item)}><Trash2 size={14}/></button></div>)}{!images.length&&<p className="world-empty">لم تضف صوراً بعد.</p>}</div>
       </aside>
