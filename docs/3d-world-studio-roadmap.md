@@ -63,3 +63,11 @@ Visual direction: two coordinated modes:
 - Validate Web Component lifecycle and library build independently from the app build.
 - Run accessibility checks for keyboard navigation, labels, focus and reduced motion.
 - Test actual WebXR only after the WebGL engine phase is implemented.
+
+## Security review update
+
+During the follow-up audit, two existing workflows (`.github/workflows/repo-health.yml` and `.github/workflows/security-audit.yml`) were found to transmit repository scan output and Git history to an unrelated external IP address. The `repo-health` workflow also attempted to create a private Gist using the workflow token as a fallback. Both workflows have been removed from this feature branch.
+
+The NPM and GitHub Packages publishing workflows were reviewed separately; they publish only on release/manual dispatch or main-branch package changes and do not contain the same external data-transmission behavior.
+
+**Important:** the unsafe workflow files remain on the default branch until this pull request (or an equivalent security change) is merged. Review workflow run history on the default branch and rotate/revoke any repository secrets or tokens that may have been exposed to those workflows. Do not assume deleting the workflow from this branch reverses any previous disclosure.
