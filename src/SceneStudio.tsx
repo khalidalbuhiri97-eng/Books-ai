@@ -15,8 +15,9 @@ export function SceneStudio({ onExit }: { onExit: () => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const dragRef = useRef<{ x: number; y: number } | null>(null);
+  const objectUrlsRef = useRef<string[]>([]);
 
-  useEffect(() => () => images.forEach(item => URL.revokeObjectURL(item.url)), []);
+  useEffect(() => () => objectUrlsRef.current.forEach(url => URL.revokeObjectURL(url)), []);
   const selected = useMemo(() => images.find(item => item.id === selectedImage), [images, selectedImage]);
 
   const addImages = (files: FileList | null) => {
@@ -26,6 +27,7 @@ export function SceneStudio({ onExit }: { onExit: () => void }) {
       url: URL.createObjectURL(file),
       name: file.name
     }));
+    objectUrlsRef.current.push(...additions.map(item => item.url));
     setImages(current => [...current, ...additions]);
     if (additions.length) setView('gallery');
   };
@@ -93,7 +95,7 @@ export function SceneStudio({ onExit }: { onExit: () => void }) {
             <button className="world-add-large" onClick={() => inputRef.current?.click()}><ImagePlus size={19} /> ارفع صوراً من جهازك</button>
             <p className="world-hint">تُعرض الصور كلوحات ثلاثية الأبعاد مع منظور وعمق. لا يتم رفع الملفات إلى خادم.</p>
             <div className="world-image-list">
-              {images.map(image => <button key={image.id} className={selectedImage === image.id ? 'chosen' : ''} onClick={() => setSelectedImage(image.id)}><img src={image.url} alt="" /><span>{image.name}</span><span onClick={event => { event.stopPropagation(); URL.revokeObjectURL(image.url); setImages(items => items.filter(item => item.id !== image.id)); if (selectedImage === image.id) setSelectedImage(null); }}><X size={14} /></span></button>)}
+              {images.map(image => <button key={image.id} className={selectedImage === image.id ? 'chosen' : ''} onClick={() => setSelectedImage(image.id)}><img src={image.url} alt="" /><span>{image.name}</span><span onClick={event => { event.stopPropagation(); URL.revokeObjectURL(image.url); objectUrlsRef.current = objectUrlsRef.current.filter(url => url !== image.url); setImages(items => items.filter(item => item.id !== image.id)); if (selectedImage === image.id) setSelectedImage(null); }}><X size={14} /></span></button>)}
               {!images.length && <p className="world-empty">لم تتم إضافة صور بعد.</p>}
             </div>
           </>}
