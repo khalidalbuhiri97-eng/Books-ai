@@ -33,116 +33,6 @@ import {
 import { PdfFlipbook } from './react/PdfFlipbook';
 import { SceneStudio } from './SceneStudio';
 
-// High-contrast, crystal-clear syntax-highlighted code editor preview
-const CodeViewer: React.FC<{ code: string }> = ({ code }) => {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const renderTokens = (line: string, lineIdx: number) => {
-    if (!line.trim()) {
-      return (
-        <div key={lineIdx} className="table-row leading-relaxed">
-          <span className="table-cell pr-4 text-right select-none text-slate-600 font-mono text-[11px] w-8">
-            {lineIdx + 1}
-          </span>
-          <span className="table-cell font-mono text-slate-200">&nbsp;</span>
-        </div>
-      );
-    }
-
-    if (line.trim().startsWith('//')) {
-      return (
-        <div key={lineIdx} className="table-row leading-relaxed">
-          <span className="table-cell pr-4 text-right select-none text-slate-600 font-mono text-[11px] w-8">
-            {lineIdx + 1}
-          </span>
-          <span className="table-cell font-mono text-slate-500 italic">{line}</span>
-        </div>
-      );
-    }
-
-    const tokens: React.ReactNode[] = [];
-    const regex = /(\b(?:import|from|export|default|function|return|const|let)\b)|(<[\/]?[A-Za-z0-9_]+)|([A-Za-z0-9_\-]+(?==))|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|([{}()[\]\],;=<>])/g;
-    let lastIndex = 0;
-    let match;
-
-    while ((match = regex.exec(line)) !== null) {
-      if (match.index > lastIndex) {
-        tokens.push(
-          <span key={`txt-${lineIdx}-${lastIndex}`} className="text-slate-200">
-            {line.slice(lastIndex, match.index)}
-          </span>
-        );
-      }
-      const [full, keyword, tag, prop, str, punct] = match;
-      if (keyword) {
-        tokens.push(<span key={`kw-${lineIdx}-${match.index}`} className="text-pink-400 font-semibold">{keyword}</span>);
-      } else if (tag) {
-        tokens.push(<span key={`tag-${lineIdx}-${match.index}`} className="text-sky-300 font-bold">{tag}</span>);
-      } else if (prop) {
-        tokens.push(<span key={`prop-${lineIdx}-${match.index}`} className="text-amber-300 font-medium">{prop}</span>);
-      } else if (str) {
-        tokens.push(<span key={`str-${lineIdx}-${match.index}`} className="text-emerald-300">{str}</span>);
-      } else if (punct) {
-        tokens.push(<span key={`punct-${lineIdx}-${match.index}`} className="text-slate-300">{punct}</span>);
-      }
-      lastIndex = regex.lastIndex;
-    }
-
-    if (lastIndex < line.length) {
-      tokens.push(
-        <span key={`tail-${lineIdx}-${lastIndex}`} className="text-slate-200">
-          {line.slice(lastIndex)}
-        </span>
-      );
-    }
-
-    return (
-      <div key={lineIdx} className="table-row leading-relaxed hover:bg-white/5 transition-colors">
-        <span className="table-cell pr-4 text-right select-none text-slate-600 font-mono text-[11px] w-8">
-          {lineIdx + 1}
-        </span>
-        <span className="table-cell font-mono text-slate-200 whitespace-pre">
-          {tokens}
-        </span>
-      </div>
-    );
-  };
-
-  return (
-    <div className="rounded-2xl border border-slate-800/90 bg-[#080d1a] shadow-2xl overflow-hidden select-text">
-      {/* Mac-Style Window Header */}
-      <div className="px-4 py-3 bg-[#0d1527] border-b border-slate-800/80 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full bg-[#ff5f56] inline-block shadow-xs" />
-            <span className="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block shadow-xs" />
-            <span className="w-3 h-3 rounded-full bg-[#27c93f] inline-block shadow-xs" />
-          </div>
-          <span className="text-xs font-mono font-medium text-slate-300 ml-2">App.tsx</span>
-        </div>
-        <button
-          onClick={handleCopy}
-          className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium text-slate-200 hover:text-white bg-white/10 hover:bg-white/15 border border-white/10 transition-all cursor-pointer shadow-xs active:scale-95"
-        >
-          {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-slate-300" />}
-          <span>{copied ? 'Copied' : 'Copy JSX'}</span>
-        </button>
-      </div>
-      <div className="p-4 sm:p-5 overflow-x-auto text-xs font-mono font-normal bg-[#070b16]">
-        <div className="table w-full">
-          {code.split('\n').map((line, idx) => renderTokens(line, idx))}
-        </div>
-      </div>
-    </div>
-  );
-};
-
 const GithubIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4" }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
     <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
@@ -151,14 +41,11 @@ const GithubIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4" })
 
 export function App() {
   // Navigation View: 'studio' | 'docs'
-  const [activeView, setActiveView] = useState<'studio' | 'docs' | 'world'>('studio');
+  const [activeView, setActiveView] = useState<'studio' | 'world'>('studio');
 
   // Source State: URL or File
   const [pdfSource, setPdfSource] = useState<string | File>('/demo-document.pdf');
   const [fileName, setFileName] = useState<string>('demo-document.pdf');
-  const [copiedCode, setCopiedCode] = useState(false);
-  const [copiedInstall, setCopiedInstall] = useState(false);
-  const [copiedShareLink, setCopiedShareLink] = useState(false);
 
   // Configurator Drawer Overlay (Hidden by default)
   const [showConfigDrawer, setShowConfigDrawer] = useState(false);
@@ -247,8 +134,6 @@ export function App() {
           document.getElementById('studio')?.scrollIntoView({ behavior: 'smooth' });
         }, 400);
       }
-      const viewParam = params.get('view');
-      if (viewParam === 'docs') setActiveView('docs');
     }
   }, []);
 
@@ -280,16 +165,6 @@ export function App() {
     }
   };
 
-  const handleCopyShareLink = () => {
-    let shareUrl = window.location.origin + window.location.pathname;
-    if (typeof pdfSource === 'string' && /^https?:\/\//i.test(pdfSource)) {
-      shareUrl += `?pdf=${encodeURIComponent(pdfSource)}`;
-    }
-    navigator.clipboard.writeText(shareUrl);
-    setCopiedShareLink(true);
-    setTimeout(() => setCopiedShareLink(false), 2000);
-  };
-
   const stageHeightClasses = {
     compact: 'h-[480px] sm:h-[540px] md:h-[580px]',
     medium: 'h-[520px] sm:h-[620px] md:h-[720px]',
@@ -305,44 +180,6 @@ export function App() {
     { name: 'Amber', hex: '#d97706' },
     { name: 'Rose', hex: '#e11d48' },
   ];
-
-  const generateReactCode = () => {
-    const propLines = [
-      `  src="${typeof pdfSource === 'string' ? pdfSource : fileName}"`,
-      config.theme !== 'light' ? `  theme="${config.theme}"` : null,
-      config.mode !== 'auto' ? `  mode="${config.mode}"` : null,
-      config.toolbarPosition !== 'top' ? `  toolbarPosition="${config.toolbarPosition}"` : null,
-      config.flippingTime !== 800 ? `  flippingTime={${config.flippingTime}}` : null,
-      config.accentColor !== '#0f172a' ? `  accentColor="${config.accentColor}"` : null,
-      !config.showLogo ? `  showLogo={false}` : null,
-      !config.showToolbar ? `  showToolbar={false}` : null,
-      !config.showSidebar ? `  showSidebar={false}` : null,
-      !config.showSearch ? `  showSearch={false}` : null,
-      !config.showAiSummary ? `  showAiSummary={false}` : null,
-      !config.showBookmarks ? `  showBookmarks={false}` : null,
-      !config.showThumbnails ? `  showThumbnails={false}` : null,
-      !config.showSound ? `  showSound={false}` : null,
-      !config.showZoom ? `  showZoom={false}` : null,
-      !config.showPrint ? `  showPrint={false}` : null,
-      !config.showThemeToggle ? `  showThemeToggle={false}` : null,
-      !config.showViewToggle ? `  showViewToggle={false}` : null,
-      !config.showUrlInput ? `  showUrlInput={false}` : null,
-    ].filter(Boolean).join('\n');
-
-    return `import { PdfFlipbook } from '@iamapinan/pdf-html5-page-flip/react';
-import '@iamapinan/pdf-html5-page-flip/style.css';
-
-export default function MyViewer() {
-  return (
-    <div style={{ width: '100vw', height: '100vh' }}>
-      <PdfFlipbook
-${propLines}
-        onPageChange={(page, total) => console.log(\`Page \${page}/\${total}\`)}
-      />
-    </div>
-  );
-}`;
-  };
 
   // Unique key for clean React remounting upon document source change
   const flipbookKey = typeof pdfSource === 'string'
@@ -361,21 +198,21 @@ ${propLines}
         <div
           className="absolute -top-36 left-1/2 -translate-x-1/2 w-[850px] h-[550px] rounded-full blur-[110px] opacity-75 animate-aura-fluid-1"
           style={{
-            background: 'radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(253, 224, 71, 0.35) 40%, rgba(255, 255, 255, 0) 70%)'
+            background: 'radial-gradient(circle, rgba(103, 232, 249, 0.65) 0%, rgba(59, 130, 246, 0.28) 40%, rgba(255, 255, 255, 0) 70%)'
           }}
         />
         {/* Sunset Blossom Pink Floating Orb */}
         <div
           className="absolute top-12 -right-24 w-[650px] h-[500px] rounded-full blur-[100px] opacity-65 animate-aura-fluid-2"
           style={{
-            background: 'radial-gradient(circle, rgba(251, 113, 133, 0.75) 0%, rgba(244, 114, 182, 0.3) 45%, rgba(255, 255, 255, 0) 70%)'
+            background: 'radial-gradient(circle, rgba(99, 102, 241, 0.55) 0%, rgba(14, 165, 233, 0.25) 45%, rgba(255, 255, 255, 0) 70%)'
           }}
         />
         {/* Soft Apricot Peach Floating Orb */}
         <div
           className="absolute top-52 -left-24 w-[600px] h-[500px] rounded-full blur-[100px] opacity-55 animate-aura-fluid-1"
           style={{
-            background: 'radial-gradient(circle, rgba(254, 215, 170, 0.7) 0%, rgba(253, 186, 116, 0.25) 45%, rgba(255, 255, 255, 0) 70%)'
+            background: 'radial-gradient(circle, rgba(167, 139, 250, 0.5) 0%, rgba(56, 189, 248, 0.22) 45%, rgba(255, 255, 255, 0) 70%)'
           }}
         />
       </div>
@@ -398,7 +235,7 @@ ${propLines}
         <nav className="h-14 sm:h-15 liquid-glass-light rounded-2xl flex items-center justify-between px-3 sm:px-5 gap-2 transition-all duration-300">
           <div className="flex items-center gap-2.5">
             <div
-              className="w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-xs transition-transform duration-300 hover:scale-105 bg-gradient-to-tr from-pink-500 via-rose-500 to-amber-400"
+              className="w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-xs transition-transform duration-300 hover:scale-105 bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-500"
             >
               <BookOpen className="w-4 h-4" />
             </div>
@@ -417,13 +254,13 @@ ${propLines}
                   : 'text-slate-600 hover:text-slate-950'
               }`}
             >
-              Studio Viewer
+              قارئ الكتب
             </button>
             <button
               onClick={() => setActiveView('world')}
               className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${activeView === 'world' ? 'bg-white text-slate-950 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-950'}`}
             >
-              3D World
+              العالم ثلاثي الأبعاد
             </button>
             <button
               onClick={() => setActiveView('docs')}
@@ -433,7 +270,6 @@ ${propLines}
                   : 'text-slate-600 hover:text-slate-950'
               }`}
             >
-              Documentation & Guide
             </button>
           </div>
 
@@ -446,15 +282,15 @@ ${propLines}
               className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-700 hover:text-slate-950 bg-white/70 hover:bg-white border border-white/80 transition-all cursor-pointer shadow-xs active:scale-95"
             >
               <Keyboard className="w-3.5 h-3.5 text-slate-600" />
-              <span>Shortcuts</span>
+              <span>الاختصارات</span>
               <kbd className="text-[10px] bg-slate-100 text-slate-500 px-1 py-0.2 rounded font-mono border border-slate-200">?</kbd>
             </button>
             <button
               onClick={() => setShowConfigDrawer(true)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-700 hover:text-slate-950 bg-white/70 hover:bg-white border border-white/80 transition-all cursor-pointer shadow-xs active:scale-95"
             >
-              <Sliders className="w-3.5 h-3.5 text-rose-500" />
-              <span className="hidden sm:inline">Configurator</span>
+              <Sliders className="w-3.5 h-3.5 text-cyan-600" />
+              <span className="hidden sm:inline">الإعدادات</span>
             </button>
             <a
               href="https://github.com/iamapinan/pdf-html5-page-flip"
@@ -467,10 +303,10 @@ ${propLines}
             </a>
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 text-white rounded-xl text-xs font-semibold transition-all shadow-xs cursor-pointer hover:opacity-95 bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 active:scale-95 border border-white/25"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 text-white rounded-xl text-xs font-semibold transition-all shadow-xs cursor-pointer hover:opacity-95 bg-gradient-to-r from-cyan-600 via-blue-600 to-violet-600 active:scale-95 border border-white/25"
             >
               <Upload className="w-3.5 h-3.5" />
-              <span>Upload PDF</span>
+              <span>رفع كتاب PDF</span>
             </button>
           </div>
         </nav>
@@ -485,24 +321,24 @@ ${propLines}
             <div className="animate-hero-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-pink-200/90 bg-white/85 backdrop-blur-md shadow-xs mb-6">
               <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 animate-pulse inline-block" />
               <span className="font-bold text-xs sm:text-sm tracking-tight text-slate-900">
-                PDF HTML5 Page Flip <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 font-extrabold">Pro</span>
+                BOOKS<span className="text-cyan-500">·</span>AI
               </span>
               <span className="text-slate-300">•</span>
-              <span className="text-[11px] font-mono text-slate-500 font-medium">Aura Edition</span>
+              <span className="text-[11px] font-mono text-slate-500 font-medium">استوديو القراءة ثلاثي الأبعاد</span>
             </div>
 
             {/* Headline with Synex Typographic Contrast */}
             <h1 className="animate-hero-2 text-4xl sm:text-6xl lg:text-[72px] font-extrabold tracking-tight leading-[1.08] sm:leading-[1.02] text-slate-950 mb-4 max-w-4xl mx-auto">
               <span className="block text-slate-400 font-medium tracking-normal text-3xl sm:text-5xl lg:text-[54px] mb-1">
-                A New Standard
+                مساحة جديدة لقراءة الكتب
               </span>
               <span className="bg-gradient-to-r from-slate-950 via-slate-800 to-rose-900 bg-clip-text text-transparent">
-                in Digital Flipbooks.
+                بتجربة ثلاثية الأبعاد
               </span>
             </h1>
 
             <p className="animate-hero-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
-              Transform standard PDF documents into high-performance 3D interactive flipbooks with 60 FPS cubic-bezier peel physics, dynamic Web Audio acoustic paper friction, full-text search, and on-demand AI document synthesis.
+              اقرأ ملفات PDF، واستكشف صفحاتها بتقليب واقعي، وابنِ مشاهد ثلاثية الأبعاد، واعرض صورك ومجسماتك في مساحة واحدة.
             </p>
 
             {/* Quick Action Bar with Aura Glow */}
@@ -512,16 +348,16 @@ ${propLines}
                 className="px-6 py-3 rounded-2xl text-white text-xs font-bold shadow-md shadow-rose-500/25 hover:shadow-lg hover:shadow-rose-500/35 transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 active:scale-95 border border-white/30"
               >
                 <Upload className="w-4 h-4" />
-                <span>Upload Local PDF</span>
+                <span>رفع كتاب PDF</span>
               </button>
 
               <button
                 onClick={() => window.dispatchEvent(new CustomEvent('flipbook:toggle-immersive'))}
-                className="px-5 py-3 rounded-2xl text-slate-900 hover:text-black text-xs font-semibold bg-white/90 hover:bg-white border border-rose-300/80 shadow-xs transition-all cursor-pointer flex items-center gap-2 active:scale-95 group hover:shadow-md"
+                className="px-5 py-3 rounded-2xl text-slate-900 hover:text-black text-xs font-semibold bg-white/90 hover:bg-white border border-cyan-300/80 shadow-xs transition-all cursor-pointer flex items-center gap-2 active:scale-95 group hover:shadow-md"
                 title="Enlarge flipbook into distraction-free full screen with blurred transparent backdrop (Shortcut: F or I)"
               >
                 <Maximize2 className="w-4 h-4 text-rose-500 group-hover:scale-110 transition-transform" />
-                <span>Enter Immersive Mode</span>
+                <span>وضع القراءة الغامر</span>
                 <kbd className="text-[10px] bg-slate-100 border border-slate-300 px-1.5 py-0.5 rounded font-mono text-slate-600">F</kbd>
               </button>
 
@@ -533,21 +369,9 @@ ${propLines}
                 className="px-5 py-3 rounded-2xl text-slate-800 hover:text-slate-950 text-xs font-semibold bg-white/80 hover:bg-white border border-white/90 shadow-xs transition-all cursor-pointer flex items-center gap-2 active:scale-95"
               >
                 <BookOpen className="w-4 h-4 text-rose-500" />
-                <span>Reset Demo Book</span>
+                <span>استعادة الكتاب التجريبي</span>
               </button>
 
-              <div
-                onClick={() => {
-                  navigator.clipboard.writeText('npm i @iamapinan/pdf-html5-page-flip');
-                  setCopiedInstall(true);
-                  setTimeout(() => setCopiedInstall(false), 2000);
-                }}
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl text-xs font-mono bg-white/70 hover:bg-white border border-slate-200/90 text-slate-700 cursor-pointer shadow-xs transition-all active:scale-95"
-              >
-                <span className="text-rose-500 font-bold">&gt;_</span>
-                <span>npm i @iamapinan/pdf-html5-page-flip</span>
-                {copiedInstall ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
-              </div>
             </div>
 
             {/* ภาพหน้าจอข้างล่าง: Synex Floating Device / Screen Window with 3D Shadow & Glow */}
@@ -569,9 +393,7 @@ ${propLines}
                     <span className="w-3 h-3 rounded-full bg-[#ff5f56] inline-block shadow-xs" />
                     <span className="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block shadow-xs" />
                     <span className="w-3 h-3 rounded-full bg-[#27c93f] inline-block shadow-xs" />
-                    <span className="hidden sm:inline-block text-[11px] font-mono text-slate-400 ml-2">
-                      synex.engine / page-flip-pro
-                    </span>
+                    <span className="hidden sm:inline-block text-[11px] font-medium text-slate-400 ml-2">مساحة القراءة</span>
                   </div>
 
                   {/* Window Document Title Pill */}
@@ -927,456 +749,6 @@ ${propLines}
               </div>
             </div>
           </section>
-        </main>
-      )}
-
-      {/* VIEW: COMPREHENSIVE DOCUMENTATION & GUIDE */}
-      {activeView === 'docs' && (
-        <main className="relative z-10 px-6 lg:px-12 py-10 max-w-5xl mx-auto">
-          {/* Docs Header */}
-          <div className="border-b border-slate-200 pb-8 mb-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-medium mb-4 shadow-xs">
-              <Laptop className="w-3.5 h-3.5 text-slate-500" />
-              <span>Developer Reference Manual</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
-              Getting Started & Component Reference
-            </h1>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
-              Everything you need to install, configure, and customize the HTML5 PDF Flipbook component in React, Next.js, and modern JavaScript applications.
-            </p>
-          </div>
-
-          {/* Table of Contents Quick Links */}
-          <div className="bg-white border border-slate-200/90 rounded-xl p-4 mb-10 shadow-xs flex flex-wrap gap-3 text-xs font-medium text-slate-700">
-            <span className="text-slate-400 font-semibold mr-1">Jump to:</span>
-            <a href="#quickstart" className="hover:text-slate-900 underline decoration-slate-300">1. Quick Start</a>
-            <span className="text-slate-300">•</span>
-            <a href="#nextjs" className="hover:text-slate-900 underline decoration-slate-300">2. Next.js & SSR</a>
-            <span className="text-slate-300">•</span>
-            <a href="#props" className="hover:text-slate-900 underline decoration-slate-300">3. Props API Reference</a>
-            <span className="text-slate-300">•</span>
-            <a href="#features-guide" className="hover:text-slate-900 underline decoration-slate-300">4. Key Features</a>
-            <span className="text-slate-300">•</span>
-            <a href="#keyboard" className="hover:text-slate-900 underline decoration-slate-300">5. Keyboard & Gestures</a>
-            <span className="text-slate-300">•</span>
-            <a href="#ai-guide" className="hover:text-slate-900 font-semibold text-rose-600 underline decoration-rose-300">6. AI Model Setup Guide</a>
-          </div>
-
-          {/* Section 1: Quick Start */}
-          <section id="quickstart" className="mb-14 scroll-mt-20">
-            <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-slate-900 text-white flex items-center justify-center text-xs">1</span>
-              Installation & Quick Start
-            </h2>
-            <div className="space-y-4">
-              <div className="bg-slate-950 text-slate-200 rounded-xl p-4 font-mono text-xs overflow-x-auto relative">
-                <span className="text-slate-500"># Install via npm</span><br />
-                npm install @iamapinan/pdf-html5-page-flip
-              </div>
-
-              <div className="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-xs">
-                <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-700">
-                  Basic React Example
-                </div>
-                <pre className="p-4 bg-slate-950 text-slate-200 text-xs font-mono overflow-x-auto leading-relaxed">
-{`import React from 'react';
-import { PdfFlipbook } from '@iamapinan/pdf-html5-page-flip/react';
-import '@iamapinan/pdf-html5-page-flip/style.css';
-
-export function DocumentViewer() {
-  return (
-    <div style={{ width: '100vw', height: '100vh' }}>
-      <PdfFlipbook
-        src="/demo-document.pdf"
-        theme="light"
-        mode="auto"
-        onPageChange={(current, total) => console.log(\`Page \${current}/\${total}\`)}
-      />
-    </div>
-  );
-}`}
-                </pre>
-              </div>
-            </div>
-          </section>
-
-          {/* Section 2: Next.js & SSR */}
-          <section id="nextjs" className="mb-14 scroll-mt-20">
-            <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-slate-900 text-white flex items-center justify-center text-xs">2</span>
-              Next.js (App Router & Pages Router)
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
-              Because PDF.js and StPageFlip rely on HTML5 <code className="text-slate-800 font-mono">window</code>, <code className="text-slate-800 font-mono">canvas</code>, and Web Workers, import the component using dynamic imports with SSR disabled.
-            </p>
-            <div className="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-xs">
-              <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-700">
-                components/PdfReaderClient.tsx
-              </div>
-              <pre className="p-4 bg-slate-950 text-slate-200 text-xs font-mono overflow-x-auto leading-relaxed">
-{`'use client';
-
-import dynamic from 'next/dynamic';
-import '@iamapinan/pdf-html5-page-flip/style.css';
-
-// Disable SSR to load client-side canvas physics
-const PdfFlipbook = dynamic(
-  () => import('@iamapinan/pdf-html5-page-flip/react').then(mod => mod.PdfFlipbook),
-  { ssr: false, loading: () => <div className="p-10 text-center">Loading flipbook...</div> }
-);
-
-export default function PdfReaderPage() {
-  return (
-    <main className="w-full h-screen">
-      <PdfFlipbook src="/my-manual.pdf" theme="light" />
-    </main>
-  );
-}`}
-              </pre>
-            </div>
-          </section>
-
-          {/* Section 3: Complete Props API Table */}
-          <section id="props" className="mb-14 scroll-mt-20">
-            <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-slate-900 text-white flex items-center justify-center text-xs">3</span>
-              Complete Props API Reference
-            </h2>
-            <div className="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-xs">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold">
-                    <tr>
-                      <th className="py-3 px-4">Prop</th>
-                      <th className="py-3 px-4">Type</th>
-                      <th className="py-3 px-4">Default</th>
-                      <th className="py-3 px-4">Description</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 text-slate-700 font-mono">
-                    <tr>
-                      <td className="py-3 px-4 font-bold text-slate-900 font-sans">src</td>
-                      <td className="py-3 px-4 text-indigo-600">string | File | Uint8Array</td>
-                      <td className="py-3 px-4 text-slate-400">required</td>
-                      <td className="py-3 px-4 font-sans text-slate-600">URL path, uploaded File object, or binary PDF buffer.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-bold text-slate-900 font-sans">theme</td>
-                      <td className="py-3 px-4 text-indigo-600">'light' | 'dark' | 'wood'</td>
-                      <td className="py-3 px-4 text-slate-800">'light'</td>
-                      <td className="py-3 px-4 font-sans text-slate-600">Visual theme preset with high-contrast accessibility.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-bold text-slate-900 font-sans">mode</td>
-                      <td className="py-3 px-4 text-indigo-600">'auto' | 'single' | 'double'</td>
-                      <td className="py-3 px-4 text-slate-800">'auto'</td>
-                      <td className="py-3 px-4 font-sans text-slate-600">Page display mode. Auto adapts to desktop/mobile screen aspect.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-bold text-slate-900 font-sans">flippingTime</td>
-                      <td className="py-3 px-4 text-indigo-600">number</td>
-                      <td className="py-3 px-4 text-slate-800">800</td>
-                      <td className="py-3 px-4 font-sans text-slate-600">Page turn animation duration in milliseconds.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-bold text-slate-900 font-sans">accentColor</td>
-                      <td className="py-3 px-4 text-indigo-600">string</td>
-                      <td className="py-3 px-4 text-slate-800">'#0f172a'</td>
-                      <td className="py-3 px-4 font-sans text-slate-600">Primary brand color applied to active tabs, outlines, and highlights.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-bold text-slate-900 font-sans">showOutline</td>
-                      <td className="py-3 px-4 text-indigo-600">boolean</td>
-                      <td className="py-3 px-4 text-slate-800">true</td>
-                      <td className="py-3 px-4 font-sans text-slate-600">Displays PDF bookmarks and hierarchical table of contents.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-bold text-slate-900 font-sans">showPrint</td>
-                      <td className="py-3 px-4 text-indigo-600">boolean</td>
-                      <td className="py-3 px-4 text-slate-800">true</td>
-                      <td className="py-3 px-4 font-sans text-slate-600">Triggers 2x vector print for all document pages.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-bold text-slate-900 font-sans">showFullscreen</td>
-                      <td className="py-3 px-4 text-indigo-600">boolean</td>
-                      <td className="py-3 px-4 text-slate-800">true</td>
-                      <td className="py-3 px-4 font-sans text-slate-600">Enables dynamic fullscreen scaling to monitor resolution.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-bold text-slate-900 font-sans">showAiSummary</td>
-                      <td className="py-3 px-4 text-indigo-600">boolean</td>
-                      <td className="py-3 px-4 text-slate-800">true</td>
-                      <td className="py-3 px-4 font-sans text-slate-600">Document assistant with Local Extractive, Gemini, and OpenAI options.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-bold text-slate-900 font-sans">showThumbnails</td>
-                      <td className="py-3 px-4 text-indigo-600">boolean</td>
-                      <td className="py-3 px-4 text-slate-800">true</td>
-                      <td className="py-3 px-4 font-sans text-slate-600">Shows live miniature canvas previews for every page.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-bold text-slate-900 font-sans">showSearch</td>
-                      <td className="py-3 px-4 text-indigo-600">boolean</td>
-                      <td className="py-3 px-4 text-slate-800">true</td>
-                      <td className="py-3 px-4 font-sans text-slate-600">Full-text background search index with snippet preview.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-bold text-slate-900 font-sans">showSound</td>
-                      <td className="py-3 px-4 text-indigo-600">boolean</td>
-                      <td className="py-3 px-4 text-slate-800">true</td>
-                      <td className="py-3 px-4 font-sans text-slate-600">Synthesizes realistic paper friction audio using Web Audio API.</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3 px-4 font-bold text-slate-900 font-sans">onPageChange</td>
-                      <td className="py-3 px-4 text-indigo-600">(page, total) =&gt; void</td>
-                      <td className="py-3 px-4 text-slate-400">undefined</td>
-                      <td className="py-3 px-4 font-sans text-slate-600">Callback fired when a page turn animation completes.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </section>
-
-          {/* Section 4: Key Features Guide */}
-          <section id="features-guide" className="mb-14 scroll-mt-20">
-            <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-slate-900 text-white flex items-center justify-center text-xs">4</span>
-              Key Feature Implementations
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-white border border-slate-200/90 rounded-xl p-5 shadow-xs">
-                <h3 className="font-semibold text-slate-900 text-xs mb-2 flex items-center gap-2">
-                  <Printer className="w-4 h-4 text-slate-700" />
-                  Full Document Vector Print
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Unlike typical web viewers that print only the active canvas, the print handler iterates across all pages of the document proxy, rendering each at 2.0x scale and generating clean CSS page breaks for native printing.
-                </p>
-              </div>
-
-              <div className="bg-white border border-slate-200/90 rounded-xl p-5 shadow-xs">
-                <h3 className="font-semibold text-slate-900 text-xs mb-2 flex items-center gap-2">
-                  <Expand className="w-4 h-4 text-slate-700" />
-                  Dynamic Fullscreen Scaling
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  The viewer registers <code className="text-slate-800 font-mono">fullscreenchange</code> listeners to recalculate container bounding boxes immediately, expanding the book stage to fill up to 95% of the display monitor.
-                </p>
-              </div>
-
-              <div className="bg-white border border-slate-200/90 rounded-xl p-5 shadow-xs">
-                <h3 className="font-semibold text-slate-900 text-xs mb-2 flex items-center gap-2">
-                  <ListTree className="w-4 h-4 text-slate-700" />
-                  PDF Table of Contents (Outlines)
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Automatically queries the PDF catalog for outline dictionaries. Nested items are rendered with recursive indentation, allowing rapid jump navigation across chapters.
-                </p>
-              </div>
-
-              <div className="bg-white border border-slate-200/90 rounded-xl p-5 shadow-xs">
-                <h3 className="font-semibold text-slate-900 text-xs mb-2 flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-slate-700" />
-                  Zero Telemetry & Local Privacy
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  PDF files dragged from desktop or loaded via file inputs are parsed directly in the browser's worker memory. No document bytes are uploaded to remote servers.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Section 5: Keyboard Shortcuts & Interaction */}
-          <section id="keyboard" className="mb-14 scroll-mt-20">
-            <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-slate-900 text-white flex items-center justify-center text-xs">5</span>
-              Complete Keyboard Shortcuts & Physical Gestures
-            </h2>
-            <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs">
-              <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y divide-slate-100 text-xs text-center">
-                <div className="p-4">
-                  <div className="flex items-center justify-center gap-1">
-                    <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-[11px] text-slate-800">←</kbd>
-                    <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-[11px] text-slate-800">→</kbd>
-                    <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-[11px] text-slate-800">Space</kbd>
-                  </div>
-                  <p className="mt-2 text-slate-600 font-medium">Flip Previous / Next Page</p>
-                </div>
-                <div className="p-4">
-                  <div className="flex items-center justify-center gap-1">
-                    <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-[11px] text-slate-800">F</kbd>
-                    <span className="text-slate-400">/</span>
-                    <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-[11px] text-slate-800">I</kbd>
-                  </div>
-                  <p className="mt-2 text-slate-600 font-medium">Toggle Immersive Theater Mode</p>
-                </div>
-                <div className="p-4">
-                  <kbd className="px-2 py-1 bg-rose-50 border border-rose-300 text-rose-700 rounded font-mono text-[11px] font-bold">ESC</kbd>
-                  <p className="mt-2 text-slate-600 font-medium">Exit Immersive / Close Modals</p>
-                </div>
-                <div className="p-4">
-                  <div className="flex items-center justify-center gap-1">
-                    <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-[11px] text-slate-800">Home</kbd>
-                    <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-[11px] text-slate-800">End</kbd>
-                  </div>
-                  <p className="mt-2 text-slate-600 font-medium">Jump to First / Last Page</p>
-                </div>
-                <div className="p-4">
-                  <div className="flex items-center justify-center gap-1">
-                    <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-[11px] text-slate-800">+</kbd>
-                    <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-[11px] text-slate-800">-</kbd>
-                    <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-[11px] text-slate-800">0</kbd>
-                  </div>
-                  <p className="mt-2 text-slate-600 font-medium">Zoom In / Zoom Out / Reset</p>
-                </div>
-                <div className="p-4">
-                  <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-[11px] text-slate-800">M</kbd>
-                  <p className="mt-2 text-slate-600 font-medium">Mute / Unmute Paper Audio</p>
-                </div>
-                <div className="p-4">
-                  <kbd className="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono text-[11px] text-slate-800">S</kbd>
-                  <p className="mt-2 text-slate-600 font-medium">Toggle Navigation Sidebar</p>
-                </div>
-                <div className="p-4">
-                  <span className="font-semibold text-slate-800">Touch / Swipe</span>
-                  <p className="mt-2 text-slate-600 font-medium">Natural 3D Page Peel Physics</p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-                    {/* Section 6: AI Model Configuration Guide */}
-          <section id="ai-guide" className="mb-14 scroll-mt-20">
-            <h2 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-md bg-gradient-to-r from-rose-500 to-amber-500 text-white flex items-center justify-center text-xs font-bold">6</span>
-              AI Model Configuration & Document Synthesis Guide
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
-              PDF HTML5 Page Flip Pro includes a high-performance client-side document intelligence layer capable of synthesizing active page content and multi-page chapters. You can run 100% offline or connect directly to frontier LLMs.
-            </p>
-
-            {/* Provider Comparison Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-              {/* Local / Offline */}
-              <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-                <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold mb-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    DEFAULT • 100% PRIVATE
-                  </div>
-                  <h3 className="font-bold text-sm text-slate-900 mb-1">Browser-Native Extractive NLP</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-4">
-                    Uses high-frequency sentence scoring and TF-IDF extraction inside the client sandbox. Zero network calls, zero API key required, zero latency.
-                  </p>
-                </div>
-                <div className="bg-slate-50 rounded-xl p-3 border border-slate-100 text-[11px] text-slate-600">
-                  <span className="font-semibold text-slate-800">Cost:</span> Completely Free<br />
-                  <span className="font-semibold text-slate-800">Setup:</span> 0 seconds (Out-of-the-box)
-                </div>
-              </div>
-
-              {/* Google Gemini */}
-              <div className="bg-white border border-rose-200/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-br from-rose-400/20 to-amber-400/20 rounded-bl-full pointer-events-none" />
-                <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-semibold mb-3">
-                    <Sparkles className="w-3 h-3 text-rose-500" />
-                    RECOMMENDED
-                  </div>
-                  <h3 className="font-bold text-sm text-slate-900 mb-1">Google Gemini API</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-4">
-                    Sub-second generative document synthesis with deep reasoning. Supports <code className="font-mono text-slate-700 font-semibold">gemini-2.5-flash</code>, <code className="font-mono text-slate-700">gemini-2.0-flash</code>, and <code className="font-mono text-slate-700">gemini-1.5-pro</code>.
-                  </p>
-                </div>
-                <div className="bg-rose-50/50 rounded-xl p-3 border border-rose-100 text-[11px] text-slate-600">
-                  <span className="font-semibold text-slate-800">Cost:</span> Free Tier available<br />
-                  <span className="font-semibold text-slate-800">Key:</span> <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer" className="text-rose-600 font-semibold underline">Get free key at Google AI Studio ↗</a>
-                </div>
-              </div>
-
-              {/* OpenAI ChatGPT */}
-              <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-                <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-semibold mb-3">
-                    OPENAI ENGINE
-                  </div>
-                  <h3 className="font-bold text-sm text-slate-900 mb-1">OpenAI ChatGPT</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-4">
-                    Industry standard LLM synthesis. Supports cost-efficient <code className="font-mono text-slate-700 font-semibold">gpt-4o-mini</code> and comprehensive <code className="font-mono text-slate-700">gpt-4o</code>.
-                  </p>
-                </div>
-                <div className="bg-slate-50 rounded-xl p-3 border border-slate-100 text-[11px] text-slate-600">
-                  <span className="font-semibold text-slate-800">Cost:</span> Pay-per-token API<br />
-                  <span className="font-semibold text-slate-800">Key:</span> <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer" className="text-indigo-600 font-semibold underline">OpenAI Platform ↗</a>
-                </div>
-              </div>
-            </div>
-
-            {/* How to Configure Instructions */}
-            <div className="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-xs space-y-6">
-              <h3 className="text-base font-bold text-slate-900">How to Configure in Your Application</h3>
-
-              <div className="space-y-4 text-xs text-slate-600">
-                <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-xs mb-1">Via Interactive UI (Zero Code)</h4>
-                    <p className="leading-relaxed">
-                      Click the <span className="font-semibold text-slate-800">Configure Props</span> button in the top navigation or click the ⚙️ gear icon in the <span className="font-semibold text-rose-600">AI Summary</span> modal. Select your preferred provider (Offline, Gemini, or OpenAI), choose a model, and paste your API key. Settings are automatically persisted in client <code className="font-mono text-slate-800 bg-slate-100 px-1 py-0.5 rounded">localStorage</code>.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 w-full min-w-0">
-                  <div className="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</div>
-                  <div className="flex-1 min-w-0 overflow-hidden">
-                    <h4 className="font-bold text-slate-900 text-xs mb-1">Via Programmatic Pre-Configuration</h4>
-                    <p className="leading-relaxed mb-3">
-                      To pre-configure your company or user's API credentials programmatically without requiring manual user input, set the synchronized localStorage keys prior to component mount:
-                    </p>
-                    <div className="w-full max-w-full overflow-hidden rounded-xl bg-slate-950 p-4 border border-slate-800 shadow-inner">
-                      <pre className="text-slate-200 font-mono text-[11px] leading-relaxed whitespace-pre-wrap break-words block">{`// 1. Pre-configure Google Gemini 2.5 Flash (Recommended)
-localStorage.setItem('flipbook_ai_provider', 'gemini');
-localStorage.setItem('flipbook_ai_gemini_model', 'gemini-2.5-flash');
-localStorage.setItem('flipbook_ai_gemini_key', process.env.NEXT_PUBLIC_GEMINI_API_KEY || '');
-
-// 2. Or pre-configure OpenAI ChatGPT (gpt-4o-mini)
-localStorage.setItem('flipbook_ai_provider', 'openai');
-localStorage.setItem('flipbook_ai_openai_model', 'gpt-4o-mini');
-localStorage.setItem('flipbook_ai_openai_key', process.env.NEXT_PUBLIC_OPENAI_API_KEY || '');`}</pre>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-xs mb-1">Direct Client Privacy Protocol</h4>
-                    <p className="leading-relaxed">
-                      All LLM synthesis calls execute <span className="font-semibold text-slate-900">directly from the client browser via HTTPS</span> to Google AI or OpenAI endpoints. No intermediary servers, proxies, or analytics telemetry are used.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Back to Viewer CTA */}
-          <div className="text-center pt-6 border-t border-slate-200">
-            <button
-              onClick={() => {
-                setActiveView('studio');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="px-6 py-2.5 rounded-xl text-white text-xs font-semibold shadow-xs hover:opacity-95 transition-all cursor-pointer inline-flex items-center gap-2"
-              style={{ backgroundColor: config.accentColor }}
-            >
-              <span>Return to Live Flipbook Studio</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
         </main>
       )}
 
@@ -1794,7 +1166,7 @@ localStorage.setItem('flipbook_ai_openai_key', process.env.NEXT_PUBLIC_OPENAI_AP
             Frequently Asked Questions
           </h2>
           <p className="text-xs sm:text-sm text-slate-500">
-            Everything you need to know about the architecture, privacy, and integration of PDF HTML5 Page Flip Pro.
+            Everything you need to know about the architecture, privacy, and integration of Books·AI.
           </p>
         </div>
 
