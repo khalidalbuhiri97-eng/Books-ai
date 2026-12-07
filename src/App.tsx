@@ -54,6 +54,7 @@ export function App() {
   // Hero Tab: 'upload' | 'url'
   const [inputMode, setInputMode] = useState<'upload' | 'url'>('upload');
   const [remoteUrlInput, setRemoteUrlInput] = useState<string>('');
+  const [copiedShareLink, setCopiedShareLink] = useState(false);
 
   // Configurable Props State (Defaulting to clean Light Aura Theme)
   
@@ -166,6 +167,22 @@ export function App() {
     }
   };
 
+  const handleCopyShareLink = async () => {
+    const shareUrl = new URL(window.location.href);
+    if (typeof pdfSource === 'string') {
+      shareUrl.searchParams.set('pdf', pdfSource);
+    } else {
+      shareUrl.searchParams.delete('pdf');
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl.toString());
+      setCopiedShareLink(true);
+      window.setTimeout(() => setCopiedShareLink(false), 2000);
+    } catch {
+      setCopiedShareLink(false);
+    }
+  };
+
   const stageHeightClasses = {
     compact: 'h-[480px] sm:h-[540px] md:h-[580px]',
     medium: 'h-[520px] sm:h-[620px] md:h-[720px]',
@@ -237,8 +254,7 @@ export function App() {
           <div className="flex items-center gap-2.5">
             <div
               className="w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-xs transition-transform duration-300 hover:scale-105 bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-500"
-            >
-              <BookOpen className="w-4 h-4" />
+            >              <BookOpen className="w-4 h-4" />
             </div>
             <span className="font-bold text-base tracking-tight text-slate-900">
               BOOKS<span className="text-cyan-600">·</span>AI
@@ -259,7 +275,7 @@ export function App() {
             </button>
             <button
               onClick={() => setActiveView('world')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${activeView === 'world' ? 'bg-white text-slate-950 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-950'}`}
+              className="px-3 py-1.5 rounded-lg transition-all cursor-pointer text-slate-600 hover:text-slate-950"
             >
               العالم ثلاثي الأبعاد
             </button>
@@ -477,8 +493,7 @@ export function App() {
               <h2 className="mt-4 text-2xl sm:text-3xl font-extrabold text-slate-950">كل أدواتك في مساحة واحدة</h2>
               <p className="mt-2 text-sm text-slate-600">اقرأ مستنداتك، واستكشف المجسمات، واعرض صورك في فضاء تفاعلي.</p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <button onClick={() => setActiveView('studio')} className="group rounded-2xl border border-white bg-white/85 p-5 text-right shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:border-cyan-200">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">              <button onClick={() => setActiveView('studio')} className="group rounded-2xl border border-white bg-white/85 p-5 text-right shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:border-cyan-200">
                 <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-cyan-50 text-cyan-700"><BookOpen className="h-5 w-5" /></span>
                 <strong className="block text-sm text-slate-900">قارئ الكتب الذكي</strong>
                 <span className="mt-1 block text-xs leading-6 text-slate-500">تقليب صفحات PDF، البحث، الفهرس، الإشارات المرجعية والتكبير.</span>
@@ -717,8 +732,7 @@ export function App() {
               <label className="block text-slate-600 text-[11px] font-semibold mb-1.5">Display Area Height</label>
               <div className="grid grid-cols-2 gap-1.5">
                 {[
-                  { key: 'compact', label: 'Compact (580px)' },
-                  { key: 'medium', label: 'Medium (720px)' },
+                  { key: 'compact', label: 'Compact (580px)' },                  { key: 'medium', label: 'Medium (720px)' },
                   { key: 'large', label: 'Large (860px)' },
                   { key: 'viewport', label: 'Full Viewport' },
                 ].map(({ key, label }) => (
