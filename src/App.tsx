@@ -210,31 +210,6 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans selection:bg-slate-900 selection:text-white relative">
-      {/* Luminous Aura Background Diffusion (Sunbeam Yellow, Petal Pink, Crisp White) */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        {/* Sunbeam Yellow Luminous Orb */}
-        <div
-          className="absolute -top-36 left-1/2 -translate-x-1/2 w-[850px] h-[550px] rounded-full blur-[110px] opacity-75 animate-aura-fluid-1"
-          style={{
-            background: 'radial-gradient(circle, rgba(103, 232, 249, 0.65) 0%, rgba(59, 130, 246, 0.28) 40%, rgba(255, 255, 255, 0) 70%)'
-          }}
-        />
-        {/* Sunset Blossom Pink Floating Orb */}
-        <div
-          className="absolute top-12 -right-24 w-[650px] h-[500px] rounded-full blur-[100px] opacity-65 animate-aura-fluid-2"
-          style={{
-            background: 'radial-gradient(circle, rgba(99, 102, 241, 0.55) 0%, rgba(14, 165, 233, 0.25) 45%, rgba(255, 255, 255, 0) 70%)'
-          }}
-        />
-        {/* Soft Apricot Peach Floating Orb */}
-        <div
-          className="absolute top-52 -left-24 w-[600px] h-[500px] rounded-full blur-[100px] opacity-55 animate-aura-fluid-1"
-          style={{
-            background: 'radial-gradient(circle, rgba(167, 139, 250, 0.5) 0%, rgba(56, 189, 248, 0.22) 45%, rgba(255, 255, 255, 0) 70%)'
-          }}
-        />
-      </div>
-
       {/* Global Hidden File Input */}
       <input
         type="file"
@@ -248,271 +223,35 @@ export function App() {
         }}
       />
 
-      {/* Floating Apple Liquid Glass Top Navigation Bar */}
-      <header className="sticky top-3 z-50 px-3 sm:px-6 max-w-5xl mx-auto">
-        <nav dir="rtl" className="h-14 sm:h-15 liquid-glass-light rounded-2xl flex items-center justify-between px-3 sm:px-5 gap-2 transition-all duration-300">
-          <div className="flex items-center gap-2.5">
-            <div
-              className="w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-xs transition-transform duration-300 hover:scale-105 bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-500"
-            >              <BookOpen className="w-4 h-4" />
-            </div>
-            <span className="font-bold text-base tracking-tight text-slate-900">
-              BOOKS<span className="text-cyan-600">·</span>AI
-            </span>
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 px-3 shadow-sm backdrop-blur sm:px-6">
+        <nav dir="rtl" className="mx-auto flex h-16 max-w-[1500px] items-center justify-between gap-3">
+          <button onClick={() => setActiveView('studio')} className="flex items-center gap-2.5 text-right"><span className="grid h-9 w-9 place-items-center rounded-xl bg-slate-950 text-white"><BookOpen className="h-5 w-5" /></span><span className="text-base font-extrabold tracking-tight text-slate-950">BOOKS<span className="text-cyan-600">·</span>AI</span></button>
+          <div className="flex items-center gap-1 rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+            <button onClick={() => setActiveView('studio')} className={activeView === 'studio' ? 'rounded-lg bg-white px-3 py-2 text-slate-950 shadow-sm' : 'rounded-lg px-3 py-2 text-slate-500 hover:text-slate-900'}>قارئ الكتب</button>
+            <button onClick={() => setActiveView('world')} className={activeView === 'world' ? 'rounded-lg bg-white px-3 py-2 text-slate-950 shadow-sm' : 'rounded-lg px-3 py-2 text-slate-500 hover:text-slate-900'}>استوديو 3D</button>
           </div>
-
-          {/* View Switcher Tabs (Liquid Glass Capsule) */}
-          <div className="flex items-center gap-1 bg-black/5 p-1 rounded-xl text-xs font-semibold backdrop-blur-md border border-white/60">
-            <button
-              onClick={() => setActiveView('studio')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                activeView === 'studio'
-                  ? 'bg-white text-slate-950 shadow-xs font-bold'
-                  : 'text-slate-600 hover:text-slate-950'
-              }`}
-            >
-              قارئ الكتب
-            </button>
-            <button
-              onClick={() => setActiveView('world')}
-              className="px-3 py-1.5 rounded-lg transition-all cursor-pointer text-slate-600 hover:text-slate-950"
-            >
-              العالم ثلاثي الأبعاد
-            </button>
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            <button
-              onClick={() => {
-                window.dispatchEvent(new KeyboardEvent('keydown', { key: '?' }));
-              }}
-              title="Keyboard & Gesture Shortcuts (?)"
-              className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-700 hover:text-slate-950 bg-white/70 hover:bg-white border border-white/80 transition-all cursor-pointer shadow-xs active:scale-95"
-            >
-              <Keyboard className="w-3.5 h-3.5 text-slate-600" />
-              <span>الاختصارات</span>
-              <kbd className="text-[10px] bg-slate-100 text-slate-500 px-1 py-0.2 rounded font-mono border border-slate-200">?</kbd>
-            </button>
-            <button
-              onClick={() => setShowConfigDrawer(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-700 hover:text-slate-950 bg-white/70 hover:bg-white border border-white/80 transition-all cursor-pointer shadow-xs active:scale-95"
-            >
-              <Sliders className="w-3.5 h-3.5 text-cyan-600" />
-              <span className="hidden sm:inline">الإعدادات</span>
-            </button>
-            <a
-              href="https://github.com/iamapinan/pdf-html5-page-flip"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-700 hover:text-slate-950 bg-white/70 hover:bg-white border border-white/80 transition-all shadow-xs"
-            >
-              <span>GitHub</span>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-            </a>
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 text-white rounded-xl text-xs font-semibold transition-all shadow-xs cursor-pointer hover:opacity-95 bg-gradient-to-r from-cyan-600 via-blue-600 to-violet-600 active:scale-95 border border-white/25"
-            >
-              <Upload className="w-3.5 h-3.5" />
-              <span>رفع كتاب PDF</span>
-            </button>
-          </div>
+          <div className="flex items-center gap-2"><button onClick={() => setShowConfigDrawer(true)} aria-label="إعدادات القارئ" title="إعدادات القارئ" className="rounded-xl border border-slate-200 p-2.5 text-slate-600 hover:bg-slate-50"><Sliders className="h-4 w-4" /></button><button onClick={() => fileInputRef.current?.click()} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-slate-950 px-3.5 text-xs font-semibold text-white hover:bg-slate-800 sm:px-4 sm:text-sm"><Upload className="h-4 w-4" /><span className="hidden sm:inline">رفع PDF</span></button></div>
         </nav>
       </header>
-
-      {/* VIEW: STUDIO VIEWER */}
-      {activeView === 'studio' && (
-        <main className="relative z-10">
-          {/* Hero Section (Synex Editorial: ข้อความข้างบน + ภาพหน้าจอข้างล่าง + Animations) */}
-          <section dir="rtl" className="relative px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 max-w-[1400px] mx-auto text-center">
-{/* Top App Name Badge */}
-            <div className="animate-hero-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-200/90 bg-white/85 backdrop-blur-md shadow-xs mb-6">
-              <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 animate-pulse inline-block" />
-              <span className="font-bold text-xs sm:text-sm tracking-tight text-slate-900">
-                BOOKS<span className="text-cyan-500">·</span>AI
-              </span>
-              <span className="text-slate-300">•</span>
-              <span className="text-[11px] font-medium text-slate-500">استوديو الكتب والعوالم ثلاثية الأبعاد</span>
-            </div>
-
-            {/* Headline with Synex Typographic Contrast */}
-            <h1 className="animate-hero-2 text-4xl sm:text-6xl lg:text-[72px] font-extrabold tracking-tight leading-[1.08] sm:leading-[1.02] text-slate-950 mb-4 max-w-4xl mx-auto">
-              <span className="block text-slate-400 font-medium tracking-normal text-3xl sm:text-5xl lg:text-[54px] mb-1">
-                مساحة جديدة لقراءة الكتب
-              </span>
-              <span className="bg-gradient-to-r from-slate-950 via-blue-900 to-cyan-700 bg-clip-text text-transparent">
-                بتجربة ثلاثية الأبعاد
-              </span>
-            </h1>
-
-            <p className="animate-hero-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
-              اقرأ ملفات PDF، واستكشف صفحاتها بتقليب واقعي، وابنِ مشاهد ثلاثية الأبعاد، واعرض صورك ومجسماتك في مساحة واحدة.
-            </p>
-
-            {/* Quick Action Bar with Aura Glow */}
-            <div className="animate-hero-3 flex flex-wrap items-center justify-center gap-3 mb-10">
-              <button
-                onClick={() => fileInputRef.current?.click()}
-                className="px-6 py-3 rounded-2xl text-white text-xs font-bold shadow-md shadow-cyan-500/25 hover:shadow-lg hover:shadow-cyan-500/35 transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-cyan-600 via-blue-600 to-violet-600 active:scale-95 border border-white/30"
-              >
-                <Upload className="w-4 h-4" />
-                <span>رفع كتاب PDF</span>
-              </button>
-
-              <button
-                onClick={() => window.dispatchEvent(new CustomEvent('flipbook:toggle-immersive'))}
-                className="px-5 py-3 rounded-2xl text-slate-900 hover:text-black text-xs font-semibold bg-white/90 hover:bg-white border border-cyan-300/80 shadow-xs transition-all cursor-pointer flex items-center gap-2 active:scale-95 group hover:shadow-md"
-                title="Enlarge flipbook into distraction-free full screen with blurred transparent backdrop (Shortcut: F or I)"
-              >
-                <Maximize2 className="w-4 h-4 text-cyan-600 group-hover:scale-110 transition-transform" />
-                <span>وضع القراءة الغامر</span>
-                <kbd className="text-[10px] bg-slate-100 border border-slate-300 px-1.5 py-0.5 rounded font-mono text-slate-600">F</kbd>
-              </button>
-
-              <button
-                onClick={() => {
-                  setPdfSource('/demo-document.pdf');
-                  setFileName('demo-document.pdf');
-                }}
-                className="px-5 py-3 rounded-2xl text-slate-800 hover:text-slate-950 text-xs font-semibold bg-white/80 hover:bg-white border border-white/90 shadow-xs transition-all cursor-pointer flex items-center gap-2 active:scale-95"
-              >
-                <BookOpen className="w-4 h-4 text-rose-500" />
-                <span>استعادة الكتاب التجريبي</span>
-              </button>
-
-            </div>
-
-            {/* ภาพหน้าจอข้างล่าง: Synex Floating Device / Screen Window with 3D Shadow & Glow */}
-            <div id="studio" className="relative mt-4 mb-4 w-full max-w-[1360px] mx-auto animate-hero-screen-in">
-              {/* Backlight Luminous Aura Diffusion Glow */}
-              <div
-                className="absolute -inset-4 sm:-inset-6 rounded-[40px] blur-3xl opacity-60 pointer-events-none -z-10 animate-aura-backlight"
-                style={{
-                  background: 'radial-gradient(ellipse at 50% 50%, rgba(254, 240, 138, 0.45) 0%, rgba(251, 113, 133, 0.35) 45%, rgba(254, 215, 170, 0.25) 75%, transparent 100%)'
-                }}
-              />
-
-              {/* Floating Glass Device Mockup Window */}
-              <div className="relative rounded-2xl sm:rounded-3xl p-1.5 sm:p-2.5 bg-white/75 backdrop-blur-2xl border border-white/90 shadow-[0_30px_90px_-15px_rgba(251,113,133,0.22),0_15px_45px_-10px_rgba(15,23,42,0.1)] transition-all duration-500 hover:shadow-[0_40px_100px_-15px_rgba(251,113,133,0.3)] text-left">
-                {/* macOS / iPad Window Header Chrome */}
-                <div className="h-11 sm:h-13 px-3.5 sm:px-5 rounded-t-xl sm:rounded-t-2xl bg-slate-900/90 text-white backdrop-blur-md flex items-center justify-between text-xs shrink-0 border-b border-white/10">
-                  {/* Traffic Light Dots */}
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[#ff5f56] inline-block shadow-xs" />
-                    <span className="w-3 h-3 rounded-full bg-[#ffbd2e] inline-block shadow-xs" />
-                    <span className="w-3 h-3 rounded-full bg-[#27c93f] inline-block shadow-xs" />
-                    <span className="hidden sm:inline-block text-[11px] font-medium text-slate-400 ml-2">مساحة القراءة</span>
-                  </div>
-
-                  {/* Window Document Title Pill */}
-                  <div className="flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-slate-200">
-                    <FileText className="w-3.5 h-3.5 text-rose-400" />
-                    <span className="truncate max-w-[160px] sm:max-w-xs">{fileName}</span>
-                    <span className="hidden md:inline px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-mono">
-                      CLIENT SANDBOX
-                    </span>
-                  </div>
-
-                  {/* Right Header Actions */}
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => window.dispatchEvent(new CustomEvent('flipbook:toggle-immersive'))}
-                      className="flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white rounded text-[11px] font-semibold cursor-pointer border border-white/15 transition-all shadow-xs active:scale-95"
-                      title="Enter Immersive Reading Mode"
-                    >
-                      <Maximize2 className="w-3 h-3 text-rose-400" />
-                      <span className="hidden sm:inline">Immersive</span>
-                    </button>
-                    <button
-                      onClick={handleCopyShareLink}
-                      title="Share Direct Link"
-                      className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 bg-white/10 hover:bg-white/20 border border-white/15 rounded text-[11px] text-slate-200 cursor-pointer transition-colors"
-                    >
-                      {copiedShareLink ? <Check className="w-3 h-3 text-emerald-400" /> : <Share2 className="w-3 h-3 text-slate-300" />}
-                      <span>{copiedShareLink ? 'Copied' : 'Share'}</span>
-                    </button>
-                    <button
-                      onClick={() => setShowConfigDrawer(true)}
-                      className="flex items-center gap-1.5 px-3 py-1 bg-gradient-to-r from-rose-500 to-amber-500 hover:opacity-95 text-white rounded text-[11px] font-semibold cursor-pointer shadow-xs active:scale-95"
-                    >
-                      <Sliders className="w-3 h-3" />
-                      <span className="hidden sm:inline">Configure Props</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Live Flipbook Stage inside the Screen Mockup */}
-                <div className={`relative w-full ${stageHeightClasses[config.stageHeight]} rounded-b-xl sm:rounded-b-2xl overflow-hidden bg-slate-900/5`}>
-                  <PdfFlipbook
-                    key={flipbookKey}
-                    src={pdfSource}
-                    theme={config.theme}
-                    mode={config.mode}
-                    toolbarPosition={config.toolbarPosition}
-                    toolbarStyle="glass-overlay"
-                    flippingTime={config.flippingTime}
-                    accentColor={config.accentColor}
-                    showLogo={config.showLogo}
-                    showToolbar={config.showToolbar}
-                    doubleClickZoom={config.doubleClickZoom}
-                    showSidebar={config.showSidebar}
-                    showNavigation={config.showNavigation}
-                    showSearch={config.showSearch}
-                    showOutline={config.showOutline}
-                    showBookmarks={config.showBookmarks}
-                    showThumbnails={config.showThumbnails}
-                    showAiSummary={config.showAiSummary}
-                    showZoom={config.showZoom}
-                    showPrint={config.showPrint}
-                    showSound={config.showSound}
-                    showFullscreen={config.showFullscreen}
-                    showThemeToggle={config.showThemeToggle}
-                    showViewToggle={config.showViewToggle}
-                    showFileUpload={config.showFileUpload}
-                    showUrlInput={config.showUrlInput}
-                    onFileSelect={(file) => {
-                      setPdfSource(file);
-                      setFileName(file.name);
-                    }}
-                    className="w-full h-full"
-                  />
-                </div>
-              </div>
-
-              {/* Animated Scroll to Explore Indicator */}
-              <div className="flex flex-col items-center justify-center mt-8 gap-1.5 text-slate-400 animate-scroll-indicator">
-                <span className="text-[11px] font-mono tracking-widest uppercase">Scroll to explore</span>
-                <ChevronDown className="w-4 h-4 text-slate-400" />
-              </div>
+(
+        <main dir="rtl" className="relative z-10 mx-auto w-full max-w-[1500px] px-3 pb-8 pt-5 sm:px-6 sm:pt-7">
+          <section className="mb-5 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
+            <div><h1 className="text-xl font-bold tracking-tight text-slate-950 sm:text-2xl">مكتبتك، في مساحة واحدة</h1><p className="mt-1 text-sm text-slate-500">ارفع ملف PDF وابدأ القراءة مباشرة.</p></div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button onClick={() => fileInputRef.current?.click()} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 text-sm font-semibold text-white hover:bg-slate-800"><Upload className="h-4 w-4" /> رفع كتاب PDF</button>
+              <button onClick={() => window.dispatchEvent(new CustomEvent('flipbook:toggle-immersive'))} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50"><Maximize2 className="h-4 w-4" /> قراءة بملء الشاشة</button>
             </div>
           </section>
-
-          <section dir="rtl" className="px-4 sm:px-6 lg:px-8 py-12 max-w-6xl mx-auto">
-            <div className="text-center mb-8">
-              <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-white/80 px-3 py-1 text-[11px] font-semibold text-cyan-700">BOOKS·AI STUDIO</span>
-              <h2 className="mt-4 text-2xl sm:text-3xl font-extrabold text-slate-950">كل أدواتك في مساحة واحدة</h2>
-              <p className="mt-2 text-sm text-slate-600">اقرأ مستنداتك، واستكشف المجسمات، واعرض صورك في فضاء تفاعلي.</p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">              <button onClick={() => setActiveView('studio')} className="group rounded-2xl border border-white bg-white/85 p-5 text-right shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:border-cyan-200">
-                <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-cyan-50 text-cyan-700"><BookOpen className="h-5 w-5" /></span>
-                <strong className="block text-sm text-slate-900">قارئ الكتب الذكي</strong>
-                <span className="mt-1 block text-xs leading-6 text-slate-500">تقليب صفحات PDF، البحث، الفهرس، الإشارات المرجعية والتكبير.</span>
-              </button>
-              <button onClick={() => setActiveView('world')} className="group rounded-2xl border border-white bg-white/85 p-5 text-right shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:border-cyan-200">
-                <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-indigo-50 text-indigo-700"><Layers className="h-5 w-5" /></span>
-                <strong className="block text-sm text-slate-900">استوديو المجسمات</strong>
-                <span className="mt-1 block text-xs leading-6 text-slate-500">استكشف الأشكال الهندسية وغيّر زاوية الرؤية والحجم.</span>
-              </button>
-              <button onClick={() => setActiveView('world')} className="group rounded-2xl border border-white bg-white/85 p-5 text-right shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:border-cyan-200">
-                <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-violet-50 text-violet-700"><ImagePlus className="h-5 w-5" /></span>
-                <strong className="block text-sm text-slate-900">معرض الصور المكاني</strong>
-                <span className="mt-1 block text-xs leading-6 text-slate-500">أضف صورك واعرضها كلوحات ذات منظور وعمق.</span>
-              </button>
-              <div className="rounded-2xl border border-white bg-white/85 p-5 text-right shadow-sm">
-                <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-amber-50 text-amber-700"><Sparkles className="h-5 w-5" /></span>
-                <strong className="block text-sm text-slate-900">مساعد تلخيص المحتوى</strong>
-                <span className="mt-1 block text-xs leading-6 text-slate-500">استفد من أدوات التلخيص المتاحة داخل قارئ المستندات.</span>
+          <section id="studio" className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="flex min-h-14 items-center justify-between gap-3 border-b border-slate-200 px-3 sm:px-5">
+              <div className="flex min-w-0 items-center gap-2 text-sm font-semibold text-slate-800"><FileText className="h-4 w-4 shrink-0 text-slate-400" /><span className="truncate">{fileName}</span></div>
+              <div className="flex shrink-0 items-center gap-2">
+                <button onClick={handleCopyShareLink} title="نسخ رابط الكتاب" aria-label="نسخ رابط الكتاب" className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50">{copiedShareLink ? <Check className="h-4 w-4 text-emerald-600" /> : <Share2 className="h-4 w-4" />}</button>
+                <button onClick={() => setShowConfigDrawer(true)} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"><Sliders className="h-4 w-4" /><span className="hidden sm:inline">إعدادات القارئ</span></button>
               </div>
+            </div>
+            <div className={'w-full ' + stageHeightClasses[config.stageHeight] + ' bg-slate-100'}>
+              <PdfFlipbook key={flipbookKey} src={pdfSource} theme={config.theme} mode={config.mode} toolbarPosition={config.toolbarPosition} toolbarStyle="glass-overlay" flippingTime={config.flippingTime} accentColor={config.accentColor} showLogo={config.showLogo} showToolbar={config.showToolbar} doubleClickZoom={config.doubleClickZoom} showSidebar={config.showSidebar} showNavigation={config.showNavigation} showSearch={config.showSearch} showOutline={config.showOutline} showBookmarks={config.showBookmarks} showThumbnails={config.showThumbnails} showAiSummary={config.showAiSummary} showZoom={config.showZoom} showPrint={config.showPrint} showSound={config.showSound} showFullscreen={config.showFullscreen} showThemeToggle={config.showThemeToggle} showViewToggle={config.showViewToggle} showFileUpload={config.showFileUpload} showUrlInput={config.showUrlInput} onFileSelect={(file) => { setPdfSource(file); setFileName(file.name); }} className="h-full w-full" />
             </div>
           </section>
         </main>
@@ -912,26 +651,7 @@ export function App() {
         </>
       )}
 
-      {/* Floating Props Configurator Trigger Button */}
-      <button
-        onClick={() => setShowConfigDrawer(true)}
-        title="Open Props Configurator"
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-2.5 text-white rounded-full shadow-lg text-xs font-semibold transition-all hover:scale-105 cursor-pointer border border-slate-900"
-        style={{ backgroundColor: config.accentColor }}
-      >
-        <Sliders className="w-4 h-4" />
-        <span>Configure Props</span>
-      </button>
-
-      <footer dir="rtl" className="border-t border-slate-200/80 bg-white/75 backdrop-blur-md py-8 px-6 text-center text-xs text-slate-500">
-        <div className="max-w-4xl mx-auto flex flex-col items-center gap-3">
-          <div className="font-extrabold text-base tracking-tight text-slate-900">BOOKS<span className="text-cyan-600">·</span>AI</div>
-          <p>مساحة لقراءة الكتب واستكشاف المحتوى في عوالم ثلاثية الأبعاد.</p>
-          <a href="https://github.com/khalidalbuhiri97-eng/Books-ai" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-semibold text-slate-700 hover:text-cyan-700">
-            <GithubIcon className="h-4 w-4" /> مستودع المشروع على GitHub
-          </a>
-        </div>
-      </footer>
+      <footer dir="rtl" className="border-t border-slate-200 bg-white px-4 py-5 text-center text-xs text-slate-400">BOOKS·AI</footer>
     </div>
   );
 }
