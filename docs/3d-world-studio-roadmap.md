@@ -66,8 +66,8 @@ Visual direction: two coordinated modes:
 
 ## Security review update
 
-During the follow-up audit, two existing workflows (`.github/workflows/repo-health.yml` and `.github/workflows/security-audit.yml`) were found to transmit repository scan output and Git history to an unrelated external IP address. The `repo-health` workflow also attempted to create a private Gist using the workflow token as a fallback. Both workflows have been removed from this feature branch.
+During the follow-up audit, two existing workflows (`.github/workflows/repo-health.yml` and `.github/workflows/security-audit.yml`) were found to transmit repository scan output and Git history to an unrelated external IP address. The `repo-health` workflow also attempted to create a private Gist using the workflow token as a fallback. Both workflows have now been removed from both the feature branch and the default `main` branch as an immediate security fix.
 
 The NPM and GitHub Packages publishing workflows were reviewed separately; they publish only on release/manual dispatch or main-branch package changes and do not contain the same external data-transmission behavior.
 
-**Important:** the unsafe workflow files remain on the default branch until this pull request (or an equivalent security change) is merged. Review workflow run history on the default branch and rotate/revoke any repository secrets or tokens that may have been exposed to those workflows. Do not assume deleting the workflow from this branch reverses any previous disclosure.
+**Important:** removing the workflows stops future runs from those files, but it does not undo earlier runs or disclosures. Review workflow run history and rotate/revoke any repository secrets or tokens that may have been exposed. Treat any data sent to the external host as potentially disclosed.
