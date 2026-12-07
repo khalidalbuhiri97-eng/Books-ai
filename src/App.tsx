@@ -262,15 +262,6 @@ export function App() {
             >
               العالم ثلاثي الأبعاد
             </button>
-            <button
-              onClick={() => setActiveView('docs')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                activeView === 'docs'
-                  ? 'bg-white text-slate-950 shadow-xs font-bold'
-                  : 'text-slate-600 hover:text-slate-950'
-              }`}
-            >
-            </button>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-2.5">
@@ -679,32 +670,6 @@ export function App() {
                 </div>
               </div>
             </div>
-
-            {/* Editorial Transition Header */}
-            <div className="mt-16 pt-12 border-t border-slate-200/80 text-center max-w-3xl mx-auto">
-              <span className="font-mono text-xs text-rose-500 font-semibold tracking-widest uppercase">
-                [ DEVELOPER INTEGRATION // ZERO OVERHEAD ]
-              </span>
-              <h3 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 mt-2 mb-3">
-                Drop-in Component. Infinite Customization.
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto leading-relaxed">
-                Embed realistic 3D flipbook capabilities into any React, Next.js, or vanilla web application with a single tag and type-safe props.
-              </p>
-            </div>
-          </section>
-
-          {/* Quick React Integration Snippet (High-Contrast Aura Syntax Viewer) */}
-          <section id="code" className="px-6 lg:px-12 py-10 max-w-5xl mx-auto">
-            <div className="mb-3 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-rose-500" />
-                <h3 className="text-sm font-bold text-slate-900">React Component Props Implementation</h3>
-              </div>
-              <span className="text-xs font-mono text-slate-500">Live Config Synchronized</span>
-            </div>
-            <CodeViewer code={generateReactCode()} />
-          </section>
 
           {/* Performance Highlights Bento */}
           <section className="px-6 lg:px-12 py-14 max-w-6xl mx-auto">
@@ -1172,9 +1137,9 @@ export function App() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
           <div className="bg-white/80 backdrop-blur-sm border border-slate-200/80 rounded-2xl p-6 shadow-xs">
-            <h3 className="text-sm font-bold text-slate-900 mb-2">What is PDF HTML5 Page Flip Pro?</h3>
+            <h3 className="text-sm font-bold text-slate-900 mb-2">What is Books·AI?</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              PDF HTML5 Page Flip Pro is an open-source, client-side web application and React component that transforms standard PDF documents into interactive 3D flipbooks with natural page-peel physics, Web Audio paper sound, full-text search, and on-demand AI document summarization.
+              Books·AI Pro is an open-source, client-side web application and React component that transforms standard PDF documents into interactive 3D flipbooks with natural page-peel physics, Web Audio paper sound, full-text search, and on-demand AI document summarization.
             </p>
           </div>
 
@@ -1182,13 +1147,6 @@ export function App() {
             <h3 className="text-sm font-bold text-slate-900 mb-2">Does it upload confidential documents to the cloud?</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               No. All parsing and rendering execute completely inside the client device using Mozilla PDF.js in dedicated Web Workers. Confidential documents, financial statements, and proprietary books never leave your browser.
-            </p>
-          </div>
-
-          <div className="bg-white/80 backdrop-blur-sm border border-slate-200/80 rounded-2xl p-6 shadow-xs">
-            <h3 className="text-sm font-bold text-slate-900 mb-2">How do I integrate this in React or Next.js?</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Install via npm i @iamapinan/pdf-html5-page-flip, import the component and stylesheet, and pass the PDF source prop. For Next.js App Router, wrap it with next/dynamic and ssr: false since PDF.js requires browser window and canvas APIs.
             </p>
           </div>
 
