@@ -233,7 +233,7 @@ export function App() {
           <div className="flex items-center gap-2"><button onClick={() => setShowConfigDrawer(true)} aria-label="إعدادات القارئ" title="إعدادات القارئ" className="rounded-xl border border-slate-200 p-2.5 text-slate-600 hover:bg-slate-50"><Sliders className="h-4 w-4" /></button><button onClick={() => fileInputRef.current?.click()} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-slate-950 px-3.5 text-xs font-semibold text-white hover:bg-slate-800 sm:px-4 sm:text-sm"><Upload className="h-4 w-4" /><span className="hidden sm:inline">رفع PDF</span></button></div>
         </nav>
       </header>
-(
+      {activeView === 'studio' && (
         <main dir="rtl" className="relative z-10 mx-auto w-full max-w-[1500px] px-3 pb-8 pt-5 sm:px-6 sm:pt-7">
           <section className="mb-5 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
             <div><h1 className="text-xl font-bold tracking-tight text-slate-950 sm:text-2xl">مكتبتك، في مساحة واحدة</h1><p className="mt-1 text-sm text-slate-500">ارفع ملف PDF وابدأ القراءة مباشرة.</p></div>
