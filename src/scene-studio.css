@@ -20,3 +20,32 @@
 .world-shape-grid button:active,.world-tab-row button:active,.world-reset:active,.world-add-large:active,.world-back:active,.world-upload:active{transform:scale(.97)}
 .world-shape-grid button:focus-visible,.world-tab-row button:focus-visible,.world-reset:focus-visible,.world-add-large:focus-visible,.world-back:focus-visible,.world-upload:focus-visible,.world-stage-top button:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}
 @media(max-width:520px){.world-header{gap:7px}.world-brand{font-size:11px}.world-brand-icon{width:31px;height:31px}.world-back,.world-upload{padding:9px 8px;font-size:10px}.world-intro h1{font-size:27px}.world-stage{min-height:390px}.world-tools{border-radius:15px}}
+
+
+/* Mobile-first WebGL image relief viewport */
+.world-webgl-stage { touch-action: none; min-height: 520px; }
+.world-webgl-canvas { position:absolute; inset:0; display:block; width:100%; height:100%; z-index:1; touch-action:none; }
+.world-webgl-stage .world-stage-top,.world-webgl-stage .world-stage-bottom,.world-webgl-stage .world-object-caption { z-index:4; }
+.world-webgl-empty { z-index:2; }
+.world-webgl-error { position:absolute; z-index:6; top:56px; right:16px; left:16px; padding:10px 12px; border:1px solid #fb718566; border-radius:10px; background:#7f1d1dcc; color:#fff; font-size:12px; }
+.world-zoom-row { display:flex; gap:7px; }
+.world-zoom-row button { display:flex; align-items:center; justify-content:center; gap:6px; min-height:38px; padding:7px 10px; border:1px solid #ffffff20; border-radius:9px; background:#ffffff0b; color:#d9e9f9; font-size:10px; }
+.world-image-list > div { display:flex; align-items:center; gap:5px; min-width:0; }
+.world-image-list > div > button:first-child { flex:1; min-width:0; }
+.world-image-list > div > button:last-child { flex:0 0 34px; width:34px; justify-content:center; color:#ff9da7; }
+@media (max-width: 760px) {
+  .world-studio { padding:0 10px 18px; }
+  .world-header { height:64px; gap:7px; }
+  .world-back,.world-upload { padding:9px 10px; font-size:10px; }
+  .world-brand { font-size:13px; gap:6px; }
+  .world-brand small { font-size:8px; letter-spacing:0; }
+  .world-intro { padding:25px 8px 20px; }
+  .world-intro p { font-size:11px; line-height:1.8; }
+  .world-workspace { grid-template-columns:1fr; gap:10px; min-height:0; }
+  .world-tools { order:2; padding:14px; }
+  .world-stage { order:1; min-height:420px; border-radius:14px; }
+  .world-webgl-stage { min-height:54vh; }
+  .world-image-list { grid-template-columns:repeat(2,minmax(0,1fr)); max-height:180px; }
+  .world-stage-top,.world-stage-bottom { left:10px; right:10px; font-size:9px; }
+  .world-stage-bottom { flex-wrap:wrap; gap:5px; }
+}
