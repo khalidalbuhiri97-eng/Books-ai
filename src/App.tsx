@@ -233,7 +233,7 @@ export function App() {
 
       {/* Floating Apple Liquid Glass Top Navigation Bar */}
       <header className="sticky top-3 z-50 px-3 sm:px-6 max-w-5xl mx-auto">
-        <nav className="h-14 sm:h-15 liquid-glass-light rounded-2xl flex items-center justify-between px-3 sm:px-5 gap-2 transition-all duration-300">
+        <nav dir="rtl" className="h-14 sm:h-15 liquid-glass-light rounded-2xl flex items-center justify-between px-3 sm:px-5 gap-2 transition-all duration-300">
           <div className="flex items-center gap-2.5">
             <div
               className="w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-xs transition-transform duration-300 hover:scale-105 bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-500"
@@ -241,7 +241,7 @@ export function App() {
               <BookOpen className="w-4 h-4" />
             </div>
             <span className="font-bold text-base tracking-tight text-slate-900">
-              Page Flip <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500">Pro</span>
+              BOOKS<span className="text-cyan-600">·</span>AI
             </span>
           </div>
 
@@ -308,15 +308,15 @@ export function App() {
       {activeView === 'studio' && (
         <main className="relative z-10">
           {/* Hero Section (Synex Editorial: ข้อความข้างบน + ภาพหน้าจอข้างล่าง + Animations) */}
-          <section className="relative px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 max-w-[1400px] mx-auto text-center">
+          <section dir="rtl" className="relative px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 max-w-[1400px] mx-auto text-center">
 {/* Top App Name Badge */}
-            <div className="animate-hero-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-pink-200/90 bg-white/85 backdrop-blur-md shadow-xs mb-6">
-              <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 animate-pulse inline-block" />
+            <div className="animate-hero-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-200/90 bg-white/85 backdrop-blur-md shadow-xs mb-6">
+              <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 animate-pulse inline-block" />
               <span className="font-bold text-xs sm:text-sm tracking-tight text-slate-900">
                 BOOKS<span className="text-cyan-500">·</span>AI
               </span>
               <span className="text-slate-300">•</span>
-              <span className="text-[11px] font-mono text-slate-500 font-medium">استوديو القراءة ثلاثي الأبعاد</span>
+              <span className="text-[11px] font-medium text-slate-500">استوديو الكتب والعوالم ثلاثية الأبعاد</span>
             </div>
 
             {/* Headline with Synex Typographic Contrast */}
@@ -324,7 +324,7 @@ export function App() {
               <span className="block text-slate-400 font-medium tracking-normal text-3xl sm:text-5xl lg:text-[54px] mb-1">
                 مساحة جديدة لقراءة الكتب
               </span>
-              <span className="bg-gradient-to-r from-slate-950 via-slate-800 to-rose-900 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-slate-950 via-blue-900 to-cyan-700 bg-clip-text text-transparent">
                 بتجربة ثلاثية الأبعاد
               </span>
             </h1>
@@ -337,7 +337,7 @@ export function App() {
             <div className="animate-hero-3 flex flex-wrap items-center justify-center gap-3 mb-10">
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="px-6 py-3 rounded-2xl text-white text-xs font-bold shadow-md shadow-rose-500/25 hover:shadow-lg hover:shadow-rose-500/35 transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 active:scale-95 border border-white/30"
+                className="px-6 py-3 rounded-2xl text-white text-xs font-bold shadow-md shadow-cyan-500/25 hover:shadow-lg hover:shadow-cyan-500/35 transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-cyan-600 via-blue-600 to-violet-600 active:scale-95 border border-white/30"
               >
                 <Upload className="w-4 h-4" />
                 <span>رفع كتاب PDF</span>
@@ -348,7 +348,7 @@ export function App() {
                 className="px-5 py-3 rounded-2xl text-slate-900 hover:text-black text-xs font-semibold bg-white/90 hover:bg-white border border-cyan-300/80 shadow-xs transition-all cursor-pointer flex items-center gap-2 active:scale-95 group hover:shadow-md"
                 title="Enlarge flipbook into distraction-free full screen with blurred transparent backdrop (Shortcut: F or I)"
               >
-                <Maximize2 className="w-4 h-4 text-rose-500 group-hover:scale-110 transition-transform" />
+                <Maximize2 className="w-4 h-4 text-cyan-600 group-hover:scale-110 transition-transform" />
                 <span>وضع القراءة الغامر</span>
                 <kbd className="text-[10px] bg-slate-100 border border-slate-300 px-1.5 py-0.5 rounded font-mono text-slate-600">F</kbd>
               </button>
@@ -569,7 +569,7 @@ export function App() {
                     }}
                     className={`py-1.5 px-2 rounded-lg font-semibold cursor-pointer text-center text-[11px] border transition-all ${
                       aiProvider === p.id
-                        ? 'bg-rose-500 text-white border-rose-600 shadow-xs'
+                        ? 'bg-cyan-500 text-white border-rose-600 shadow-xs'
                         : 'bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -588,7 +588,7 @@ export function App() {
                       href="https://aistudio.google.com/app/apikey"
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[10px] text-rose-600 font-medium hover:underline"
+                      className="text-[10px] text-cyan-700 font-medium hover:underline"
                     >
                       Get Free Gemini Key ↗
                     </a>
@@ -909,64 +909,13 @@ export function App() {
         <span>Configure Props</span>
       </button>
 
-      {/* FAQ Section (Optimized for SEO, GEO & Answer Engines) */}
-      <section className="px-4 sm:px-6 py-16 max-w-5xl mx-auto border-t border-slate-200/80">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-mono text-slate-400 tracking-wider uppercase">[ FAQ // DIRECT ANSWERS ]</span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 mt-1 mb-3">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500">
-            Everything you need to know about the architecture, privacy, and integration of Books·AI.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
-          <div className="bg-white/80 backdrop-blur-sm border border-slate-200/80 rounded-2xl p-6 shadow-xs">
-            <h3 className="text-sm font-bold text-slate-900 mb-2">What is Books·AI?</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Books·AI Pro is an open-source, client-side web application and React component that transforms standard PDF documents into interactive 3D flipbooks with natural page-peel physics, Web Audio paper sound, full-text search, and on-demand AI document summarization.
-            </p>
-          </div>
-
-          <div className="bg-white/80 backdrop-blur-sm border border-slate-200/80 rounded-2xl p-6 shadow-xs">
-            <h3 className="text-sm font-bold text-slate-900 mb-2">Does it upload confidential documents to the cloud?</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              No. All parsing and rendering execute completely inside the client device using Mozilla PDF.js in dedicated Web Workers. Confidential documents, financial statements, and proprietary books never leave your browser.
-            </p>
-          </div>
-
-          <div className="bg-white/80 backdrop-blur-sm border border-slate-200/80 rounded-2xl p-6 shadow-xs">
-            <h3 className="text-sm font-bold text-slate-900 mb-2">Does it support mobile and tablet touch gestures?</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Yes. The library includes native touch event handlers for swiping, dragging page corners, single-page mobile layout responsiveness, and automatic Retina/HiDPI viewport scaling.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer with Credit to @iamapinan */}
-      <footer className="border-t border-slate-200/80 bg-white/80 backdrop-blur-md py-12 px-6 text-center text-xs text-slate-500">
+      <footer dir="rtl" className="border-t border-slate-200/80 bg-white/75 backdrop-blur-md py-8 px-6 text-center text-xs text-slate-500">
         <div className="max-w-4xl mx-auto flex flex-col items-center gap-3">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-800 text-sm tracking-tight">PDF HTML5 Page Flip Pro</span>
-            <span className="px-2 py-0.5 text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200/60 rounded-full font-mono">v2.1</span>
-          </div>
-          <p className="text-slate-600">
-            Open-source Apache-2.0 License • High-performance client-side document reading
-          </p>
-          <div className="flex items-center gap-1.5 text-slate-600 pt-1">
-            <span>Created & developed with care by</span>
-            <a
-              href="https://github.com/iamapinan"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-slate-900 hover:text-rose-600 transition-colors underline decoration-slate-300 hover:decoration-rose-500 underline-offset-4"
-            >
-              <GithubIcon className="w-3.5 h-3.5" />
-              <span>@iamapinan</span>
-            </a>
-          </div>
+          <div className="font-extrabold text-base tracking-tight text-slate-900">BOOKS<span className="text-cyan-600">·</span>AI</div>
+          <p>مساحة لقراءة الكتب واستكشاف المحتوى في عوالم ثلاثية الأبعاد.</p>
+          <a href="https://github.com/khalidalbuhiri97-eng/Books-ai" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-semibold text-slate-700 hover:text-cyan-700">
+            <GithubIcon className="h-4 w-4" /> مستودع المشروع على GitHub
+          </a>
         </div>
       </footer>
     </div>
