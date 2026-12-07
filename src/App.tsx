@@ -470,247 +470,32 @@ export function App() {
             </div>
           </section>
 
-          {/* Section 2: Bento Architecture Cards & Source Selector (Scroll down section) */}
-          <section className="px-4 sm:px-6 lg:px-8 py-10 max-w-6xl mx-auto text-left">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-              <div>
-                <span className="font-mono text-xs text-rose-500 font-semibold tracking-wider">[ 01-03 // SYSTEM ARCHITECTURE ]</span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 mt-1">
-                  Engineered for Native Experience
-                </h2>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-500 max-w-md">
-                Every calculation executes locally with zero network hops, giving users instantaneous page flipping and complete privacy.
-              </p>
+          <section dir="rtl" className="px-4 sm:px-6 lg:px-8 py-12 max-w-6xl mx-auto">
+            <div className="text-center mb-8">
+              <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-white/80 px-3 py-1 text-[11px] font-semibold text-cyan-700">BOOKS·AI STUDIO</span>
+              <h2 className="mt-4 text-2xl sm:text-3xl font-extrabold text-slate-950">كل أدواتك في مساحة واحدة</h2>
+              <p className="mt-2 text-sm text-slate-600">اقرأ مستنداتك، واستكشف المجسمات، واعرض صورك في فضاء تفاعلي.</p>
             </div>
-
-            {/* 3 Bento Cards with Frosted Aura Visual Windows */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
-              {/* Card 01 */}
-              <div className="group relative bg-white/75 hover:bg-white/90 backdrop-blur-xl border border-white/90 hover:border-pink-200/80 rounded-3xl p-6 shadow-[0_12px_32px_-8px_rgba(251,113,133,0.08)] hover:shadow-[0_20px_48px_-8px_rgba(251,113,133,0.18)] transition-all duration-300 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-bold text-rose-400 tracking-wider">[ 01 ]</span>
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 tracking-tight mb-2">
-                    100% Client-Side Privacy
-                  </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-5">
-                    Decoded directly via Mozilla PDF.js inside Web Workers. Zero telemetry, zero cloud exposure.
-                  </p>
-                </div>
-                {/* Frosted Aura Visual Window */}
-                <div
-                  className="h-28 rounded-2xl overflow-hidden relative border border-white/80 p-3.5 flex flex-col justify-between transition-transform duration-300 group-hover:scale-[1.02]"
-                  style={{
-                    background: 'radial-gradient(circle at 80% 20%, rgba(254, 240, 138, 0.55) 0%, rgba(251, 113, 133, 0.25) 50%, rgba(255, 255, 255, 0.85) 100%)'
-                  }}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/80 border border-white text-slate-700 font-semibold shadow-xs">
-                      LOCAL SANDBOX
-                    </span>
-                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                  </div>
-                  <div className="bg-white/85 backdrop-blur-md rounded-xl p-2.5 border border-white shadow-xs">
-                    <div className="flex items-center justify-between text-[11px] font-medium text-slate-800">
-                      <span>Server Payload</span>
-                      <span className="font-mono font-bold text-emerald-600">0 KB (Direct DOM)</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 02 */}
-              <div className="group relative bg-white/75 hover:bg-white/90 backdrop-blur-xl border border-white/90 hover:border-pink-200/80 rounded-3xl p-6 shadow-[0_12px_32px_-8px_rgba(251,113,133,0.08)] hover:shadow-[0_20px_48px_-8px_rgba(251,113,133,0.18)] transition-all duration-300 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-bold text-amber-500 tracking-wider">[ 02 ]</span>
-                    <span className="w-2 h-2 rounded-full bg-amber-400" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 tracking-tight mb-2">
-                    60 FPS Peel Simulation
-                  </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-5">
-                    GPU cubic-bezier curvature, realistic spine shadow depth, and dynamic Web Audio friction.
-                  </p>
-                </div>
-                {/* Frosted Aura Visual Window */}
-                <div
-                  className="h-28 rounded-2xl overflow-hidden relative border border-white/80 p-3.5 flex flex-col justify-between transition-transform duration-300 group-hover:scale-[1.02]"
-                  style={{
-                    background: 'radial-gradient(circle at 20% 80%, rgba(251, 113, 133, 0.45) 0%, rgba(254, 215, 170, 0.35) 50%, rgba(255, 255, 255, 0.85) 100%)'
-                  }}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/80 border border-white text-slate-700 font-semibold shadow-xs">
-                      PHYSICS EASING
-                    </span>
-                    <Volume2 className="w-4 h-4 text-rose-500" />
-                  </div>
-                  <div className="bg-white/85 backdrop-blur-md rounded-xl p-2.5 border border-white shadow-xs">
-                    <div className="flex items-center justify-between text-[11px] font-medium text-slate-800">
-                      <span>Acoustic Friction</span>
-                      <span className="font-mono font-bold text-rose-600">60 FPS Web Audio</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 03 */}
-              <div className="group relative bg-white/75 hover:bg-white/90 backdrop-blur-xl border border-white/90 hover:border-pink-200/80 rounded-3xl p-6 shadow-[0_12px_32px_-8px_rgba(251,113,133,0.08)] hover:shadow-[0_20px_48px_-8px_rgba(251,113,133,0.18)] transition-all duration-300 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-bold text-pink-500 tracking-wider">[ 03 ]</span>
-                    <span className="w-2 h-2 rounded-full bg-pink-400" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 tracking-tight mb-2">
-                    React & Next.js Drop-in
-                  </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-5">
-                    Full TypeScript types, configurable liquid glass toolbars, custom accent color, and Web Component.
-                  </p>
-                </div>
-                {/* Frosted Aura Visual Window */}
-                <div
-                  className="h-28 rounded-2xl overflow-hidden relative border border-white/80 p-3.5 flex flex-col justify-between transition-transform duration-300 group-hover:scale-[1.02]"
-                  style={{
-                    background: 'radial-gradient(circle at 50% 50%, rgba(244, 114, 182, 0.4) 0%, rgba(254, 240, 138, 0.3) 60%, rgba(255, 255, 255, 0.85) 100%)'
-                  }}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/80 border border-white text-slate-700 font-semibold shadow-xs">
-                      TYPESCRIPT
-                    </span>
-                    <Code2 className="w-4 h-4 text-pink-600" />
-                  </div>
-                  <div className="bg-white/85 backdrop-blur-md rounded-xl p-2.5 border border-white shadow-xs">
-                    <div className="flex items-center justify-between text-[11px] font-medium text-slate-800">
-                      <span>Component</span>
-                      <span className="font-mono font-bold text-pink-600">&lt;PdfFlipbook /&gt;</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 04: Immersive Theater Reading */}
-              <div className="group relative bg-white/75 hover:bg-white/90 backdrop-blur-xl border border-white/90 hover:border-pink-200/80 rounded-3xl p-6 shadow-[0_12px_32px_-8px_rgba(251,113,133,0.08)] hover:shadow-[0_20px_48px_-8px_rgba(251,113,133,0.18)] transition-all duration-300 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-bold text-rose-500 tracking-wider">[ 04 ]</span>
-                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200">
-                      NEW V2.1
-                    </span>
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 tracking-tight mb-2">
-                    Immersive Theater Mode
-                  </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-5">
-                    Enlarges out from the page container into a full-screen reading theater with real-time frosted glass backdrop (<code className="font-mono text-[11px] text-slate-700">backdrop-blur-3xl</code>) and ambient aura radiance.
-                  </p>
-                </div>
-                {/* Frosted Aura Visual Window */}
-                <div
-                  className="h-28 rounded-2xl overflow-hidden relative border border-white/80 p-3.5 flex flex-col justify-between transition-transform duration-300 group-hover:scale-[1.02]"
-                  style={{
-                    background: 'radial-gradient(circle at 30% 30%, rgba(244, 63, 94, 0.4) 0%, rgba(168, 85, 247, 0.3) 50%, rgba(255, 255, 255, 0.85) 100%)'
-                  }}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/80 border border-white text-slate-700 font-semibold shadow-xs">
-                      HOTKEY: F / I / ESC
-                    </span>
-                    <Maximize2 className="w-4 h-4 text-purple-600" />
-                  </div>
-                  <div className="bg-white/85 backdrop-blur-md rounded-xl p-2.5 border border-white shadow-xs">
-                    <div className="flex items-center justify-between text-[11px] font-medium text-slate-800">
-                      <span>Scale Factor</span>
-                      <span className="font-mono font-bold text-purple-600">Full Viewport (Zero Frame)</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 05: Multi-Model AI Synthesis */}
-              <div className="group relative bg-white/75 hover:bg-white/90 backdrop-blur-xl border border-white/90 hover:border-pink-200/80 rounded-3xl p-6 shadow-[0_12px_32px_-8px_rgba(251,113,133,0.08)] hover:shadow-[0_20px_48px_-8px_rgba(251,113,133,0.18)] transition-all duration-300 flex flex-col justify-between md:col-span-2">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs font-bold text-amber-500 tracking-wider">[ 05 ]</span>
-                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                      GEMINI • OPENAI • OFFLINE
-                    </span>
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 tracking-tight mb-2">
-                    Multi-Model AI Document Intelligence
-                  </h3>
-                  <p className="text-xs text-slate-500 leading-relaxed mb-5">
-                    Extracts vector glyphs on active spreads and synthesizes instant executive briefings. Switch on the fly between Google Gemini 2.5 Flash, OpenAI GPT-4o, or zero-network browser-native NLP extractive summarization.
-                  </p>
-                </div>
-                {/* Frosted Aura Visual Window */}
-                <div
-                  className="h-28 rounded-2xl overflow-hidden relative border border-white/80 p-3.5 flex flex-col justify-between transition-transform duration-300 group-hover:scale-[1.02]"
-                  style={{
-                    background: 'radial-gradient(circle at 70% 50%, rgba(251, 191, 36, 0.45) 0%, rgba(244, 63, 94, 0.3) 50%, rgba(255, 255, 255, 0.85) 100%)'
-                  }}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/80 border border-white text-slate-700 font-semibold shadow-xs">
-                      PROVIDER HOT-SWAPPING
-                    </span>
-                    <Sparkles className="w-4 h-4 text-amber-600" />
-                  </div>
-                  <div className="bg-white/85 backdrop-blur-md rounded-xl p-2.5 border border-white shadow-xs">
-                    <div className="flex items-center justify-between text-[11px] font-medium text-slate-800">
-                      <span>Supported Engines</span>
-                      <span className="font-mono font-bold text-amber-600">Gemini 2.5 Flash / GPT-4o / Local NLP</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          {/* Performance Highlights Bento */}
-          <section className="px-6 lg:px-12 py-14 max-w-6xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
-                Engineered for High Reliability
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600">
-                Modern canvas-accelerated document pipeline designed for native web applications.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="p-6 bg-white border border-slate-200/90 rounded-2xl shadow-xs">
-                <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center mb-3 text-slate-800">
-                  <ListTree className="w-4 h-4" />
-                </div>
-                <h3 className="text-sm font-semibold text-slate-900 mb-1.5">PDF Table of Contents</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Extracts Catalog Outline dictionaries and nested bookmarks automatically. One click navigates directly to the target section.
-                </p>
-              </div>
-
-              <div className="p-6 bg-white border border-slate-200/90 rounded-2xl shadow-xs">
-                <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center mb-3 text-slate-800">
-                  <Printer className="w-4 h-4" />
-                </div>
-                <h3 className="text-sm font-semibold text-slate-900 mb-1.5">Full Document Vector Print</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Generates 2x high-resolution canvas sheets for every page in the document with clean page-break formatting ready for print.
-                </p>
-              </div>
-
-              <div className="p-6 bg-white border border-slate-200/90 rounded-2xl shadow-xs">
-                <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center mb-3 text-slate-800">
-                  <Expand className="w-4 h-4" />
-                </div>
-                <h3 className="text-sm font-semibold text-slate-900 mb-1.5">Dynamic Fullscreen Scaling</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Listens to viewport changes to dynamically expand canvas stage bounds to fill the monitor without distortion or blurry zoom.
-                </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <button onClick={() => setActiveView('studio')} className="group rounded-2xl border border-white bg-white/85 p-5 text-right shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:border-cyan-200">
+                <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-cyan-50 text-cyan-700"><BookOpen className="h-5 w-5" /></span>
+                <strong className="block text-sm text-slate-900">قارئ الكتب الذكي</strong>
+                <span className="mt-1 block text-xs leading-6 text-slate-500">تقليب صفحات PDF، البحث، الفهرس، الإشارات المرجعية والتكبير.</span>
+              </button>
+              <button onClick={() => setActiveView('world')} className="group rounded-2xl border border-white bg-white/85 p-5 text-right shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:border-cyan-200">
+                <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-indigo-50 text-indigo-700"><Layers className="h-5 w-5" /></span>
+                <strong className="block text-sm text-slate-900">استوديو المجسمات</strong>
+                <span className="mt-1 block text-xs leading-6 text-slate-500">استكشف الأشكال الهندسية وغيّر زاوية الرؤية والحجم.</span>
+              </button>
+              <button onClick={() => setActiveView('world')} className="group rounded-2xl border border-white bg-white/85 p-5 text-right shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl hover:border-cyan-200">
+                <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-violet-50 text-violet-700"><ImagePlus className="h-5 w-5" /></span>
+                <strong className="block text-sm text-slate-900">معرض الصور المكاني</strong>
+                <span className="mt-1 block text-xs leading-6 text-slate-500">أضف صورك واعرضها كلوحات ذات منظور وعمق.</span>
+              </button>
+              <div className="rounded-2xl border border-white bg-white/85 p-5 text-right shadow-sm">
+                <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-amber-50 text-amber-700"><Sparkles className="h-5 w-5" /></span>
+                <strong className="block text-sm text-slate-900">مساعد تلخيص المحتوى</strong>
+                <span className="mt-1 block text-xs leading-6 text-slate-500">استفد من أدوات التلخيص المتاحة داخل قارئ المستندات.</span>
               </div>
             </div>
           </section>
@@ -732,12 +517,12 @@ export function App() {
             id="configurator"
             className="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-white border-l border-slate-200 shadow-2xl p-6 flex flex-col text-xs overflow-y-auto animate-in slide-in-from-right duration-250 text-slate-800"
             role="dialog"
-            aria-label="Props Configurator"
+            aria-label="إعدادات قارئ الكتب" dir="rtl"
           >
             <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-5">
               <div className="flex items-center gap-2.5">
                 <Sliders className="w-4 h-4" style={{ color: config.accentColor }} />
-                <h2 className="font-semibold text-slate-900 text-sm">Props Configurator</h2>
+                <h2 className="font-semibold text-slate-900 text-sm">إعدادات قارئ الكتب</h2>
               </div>
               <div className="flex items-center gap-2">
                 <span
