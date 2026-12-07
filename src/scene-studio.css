@@ -28,7 +28,7 @@
 .world-webgl-stage .world-stage-top,.world-webgl-stage .world-stage-bottom,.world-webgl-stage .world-object-caption { z-index:4; }
 .world-webgl-empty { z-index:2; }
 .world-webgl-error { position:absolute; z-index:6; top:56px; right:16px; left:16px; padding:10px 12px; border:1px solid #fb718566; border-radius:10px; background:#7f1d1dcc; color:#fff; font-size:12px; }
-.world-zoom-row { display:flex; gap:7px; }
+.world-zoom-row { display:flex; flex-wrap:wrap; gap:7px; }
 .world-zoom-row button { display:flex; align-items:center; justify-content:center; gap:6px; min-height:38px; padding:7px 10px; border:1px solid #ffffff20; border-radius:9px; background:#ffffff0b; color:#d9e9f9; font-size:10px; }
 .world-image-list > div { display:flex; align-items:center; gap:5px; min-width:0; }
 .world-image-list > div > button:first-child { flex:1; min-width:0; }
