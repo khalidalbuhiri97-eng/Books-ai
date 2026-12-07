@@ -50,6 +50,8 @@ export function SceneStudio({ onExit }: { onExit: () => void }) {
   const canvasRef=useRef<HTMLCanvasElement>(null);
   const dragRef=useRef<{x:number;y:number}|null>(null);
   const urlsRef=useRef<string[]>([]);
+  const viewRef=useRef({rotation,zoom});
+  useEffect(()=>{viewRef.current={rotation,zoom};},[rotation,zoom]);
   const selected=useMemo(()=>images.find(item=>item.id===selectedId)||null,[images,selectedId]);
 
   useEffect(()=>()=>urlsRef.current.forEach(url=>URL.revokeObjectURL(url)),[]);
@@ -81,7 +83,14 @@ export function SceneStudio({ onExit }: { onExit: () => void }) {
         mesh=makeMesh(gl,image,depth);
         texture=gl.createTexture(); if(!texture)throw new Error('تعذر تحميل الصورة');
         gl.bindTexture(gl.TEXTURE_2D,texture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1);
-        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+        const maxSide=1600,ratio=Math.min(1,maxSide/Math.max(image.naturalWidth,image.naturalHeight));
+        const textureCanvas=document.createElement('canvas');
+        textureCanvas.width=Math.max(1,Math.round(image.naturalWidth*ratio));
+        textureCanvas.height=Math.max(1,Math.round(image.naturalHeight*ratio));
+        const textureContext=textureCanvas.getContext('2d');
+        if(!textureContext)throw new Error('تعذر تجهيز الصورة للعرض');
+        textureContext.drawImage(image,0,0,textureCanvas.width,textureCanvas.height);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,textureCanvas);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
         const stride=5*Float32Array.BYTES_PER_ELEMENT;
@@ -97,8 +106,8 @@ export function SceneStudio({ onExit }: { onExit: () => void }) {
           const w=Math.max(1,Math.floor(rect.width*dpr)),h=Math.max(1,Math.floor(rect.height*dpr));
           if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}
           gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);
-          gl.uniform1f(gl.getUniformLocation(program,'uRotX'),rotation.x);gl.uniform1f(gl.getUniformLocation(program,'uRotY'),rotation.y);
-          gl.uniform1f(gl.getUniformLocation(program,'uScale'),zoom);
+          gl.uniform1f(gl.getUniformLocation(program,'uRotX'),viewRef.current.rotation.x);gl.uniform1f(gl.getUniformLocation(program,'uRotY'),viewRef.current.rotation.y);
+          gl.uniform1f(gl.getUniformLocation(program,'uScale'),viewRef.current.zoom);
           gl.uniform1f(gl.getUniformLocation(program,'uAspect'),Math.min(1.3,Math.max(.65,mesh.aspect)));
           gl.uniform1i(gl.getUniformLocation(program,'uImage'),0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
           gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0);raf=requestAnimationFrame(draw);
@@ -108,7 +117,7 @@ export function SceneStudio({ onExit }: { onExit: () => void }) {
     image.onerror=()=>setError('تعذرت قراءة الصورة');
     image.src=selected.url;
     return()=>{disposed=true;cancelAnimationFrame(raf);if(gl){if(texture)gl.deleteTexture(texture);if(mesh){gl.deleteBuffer(mesh.vb);gl.deleteBuffer(mesh.ib);}if(program)gl.deleteProgram(program);}};
-  },[selected,depth,rotation,zoom]);
+  },[selected,depth]);
 
   const removeImage=(item:SceneImage)=>{
     URL.revokeObjectURL(item.url);urlsRef.current=urlsRef.current.filter(url=>url!==item.url);
