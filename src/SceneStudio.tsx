@@ -57,7 +57,7 @@ export function SceneStudio({ onExit }: { onExit: () => void }) {
 
   useEffect(()=>()=>urlsRef.current.forEach(url=>URL.revokeObjectURL(url)),[]);
   useEffect(()=>{ if(!motionEnabled)return; const handle=(event:DeviceOrientationEvent)=>{ if(event.beta===null||event.gamma===null)return; setRotation({x:Math.max(-1.1,Math.min(1.1,-.16+(event.beta/90)*.55)),y:Math.max(-1.4,Math.min(1.4,(event.gamma/90)*1.1))}); }; window.addEventListener('deviceorientation',handle); return()=>window.removeEventListener('deviceorientation',handle); },[motionEnabled]);
-  const enableMotion=async()=>{ try { const SensorEvent=DeviceOrientationEvent as typeof DeviceOrientationEvent & {requestPermission?:()=>Promise<string>}; if(SensorEvent.requestPermission){const permission=await SensorEvent.requestPermission(); if(permission!=='granted'){setError('لم تسمح بإذن مستشعر الحركة');return;}} setMotionEnabled(value=>!value); setError(''); } catch { setError('تعذر تفعيل مستشعر الحركة في هذا المتصفح'); } };
+  const enableMotion=async()=>{ if(motionEnabled){setMotionEnabled(false);return;} try { const SensorEvent=DeviceOrientationEvent as typeof DeviceOrientationEvent & {requestPermission?:()=>Promise<string>}; if(SensorEvent.requestPermission){const permission=await SensorEvent.requestPermission(); if(permission!=='granted'){setError('لم تسمح بإذن مستشعر الحركة');return;}} setMotionEnabled(true); setError(''); } catch { setError('تعذر تفعيل مستشعر الحركة في هذا المتصفح'); } };
   const addImages=(files:FileList|null)=>{
     if(!files)return;
     const added=Array.from(files).filter(file=>file.type.startsWith('image/')).map(file=>({id:file.name+'-'+file.size+'-'+Date.now()+'-'+Math.random(),url:URL.createObjectURL(file),name:file.name}));
