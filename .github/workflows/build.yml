@@ -2,7 +2,7 @@ name: Build and Type Check
 
 on:
   push:
-    branches: [main, feat/immersive-3d-world-studio]
+    branches: [main, feat/immersive-3d-world-studio, feat/clean-direct-arabic-ui]
   pull_request:
     branches: [main]
 
